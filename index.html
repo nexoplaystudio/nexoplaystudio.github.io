@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexoPlay Studio</title>
+<meta name="description" content="NexoPlay Studio: independent mobile games. Blackout, a neon logic puzzle.">
+<meta property="og:title" content="NexoPlay Studio">
+<meta property="og:description" content="Independent mobile games. Blackout, a neon logic puzzle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexoplaystudio.github.io/">
+<meta property="og:image" content="https://nexoplaystudio.github.io/grafico.jpg">
+<link rel="icon" href="favicon.png">
+<script>function shotGone(img){img.remove();if(!document.querySelector('.shots img'))document.getElementById('shots').hidden=true;}</script>
+<style>
+  :root{
+    --bg:#07080f; --panel:#10131f; --line:#1f2436; --text:#e9ecf5; --muted:#9aa3bb;
+    --glow:#ffd84d; --cyan:#4de3ff; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--cyan)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(7,8,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.2px}
+  .brand img{width:38px;height:38px;border-radius:10px;object-fit:contain}
+  .langs{display:flex;gap:4px}
+  .langs button{background:none;border:1px solid transparent;color:var(--muted);font:600 13px/1 inherit;padding:7px 8px;border-radius:8px;cursor:pointer}
+  @media (max-width:440px){.brand span{display:none}.langs button{padding:7px 6px}}
+  .langs button[aria-pressed="true"]{color:var(--bg);background:var(--glow)}
+
+  .hero{text-align:center;padding:64px 0 40px}
+  .hero .logo{width:200px;height:auto;border-radius:24px;box-shadow:0 0 40px rgba(77,227,255,.18)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hero h1{margin:18px 0 6px;font-size:clamp(30px,7vw,46px);line-height:1.1}
+  .hero p{margin:18px auto 0;max-width:520px;color:var(--muted);font-size:18px}
+
+  section{padding:36px 0}
+  h2{font-size:24px;margin:0 0 18px}
+
+  .game{background:linear-gradient(160deg,#141a2e,#0c0f1a 60%);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .game-top{display:flex;gap:18px;align-items:center}
+  .game-top img{width:88px;height:88px;border-radius:20px;flex:none;box-shadow:0 0 28px rgba(77,227,255,.25)}
+  .game-top h3{margin:0;font-size:26px}
+  .game-top .tag{color:var(--glow);font-weight:600;font-size:14px}
+  .game .short{font-size:18px;margin:18px 0 8px}
+  .game ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+  .game li{margin:4px 0}
+  .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .soon{display:inline-block;border:1px dashed var(--glow);color:var(--glow);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+  .play{display:inline-flex;align-items:center;gap:8px;background:var(--glow);color:#111;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .shots img{flex:none;width:200px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;background:var(--panel)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text);text-decoration:none}
+  .card strong{display:block;margin-bottom:4px}
+  .card span{color:var(--muted);font-size:14px}
+  .card:hover,.card:focus{border-color:var(--cyan)}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+  footer .studio{display:block;margin-top:6px;color:var(--text);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="emblema.webp" alt="" onerror="this.remove()"><span>NexoPlay Studio</span></a>
+    <nav class="langs" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="pt">PT</button>
+      <button data-lang="fr">FR</button>
+      <button data-lang="ja">日本語</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <img class="logo" src="logo.webp" alt="NexoPlay Studio" onerror="this.remove()">
+    <h1 class="sr">NexoPlay Studio</h1>
+    <p data-i="tagline"></p>
+  </div>
+
+  <section id="game">
+    <h2 data-i="ourGame"></h2>
+    <div class="game">
+      <div class="game-top">
+        <img src="icono.webp" alt="" onerror="this.remove()">
+        <div>
+          <h3 data-i="gameName"></h3>
+          <div class="tag" data-i="genre"></div>
+        </div>
+      </div>
+      <p class="short" data-i="short"></p>
+      <p data-i="long"></p>
+      <ul data-list="features"></ul>
+      <div class="cta">
+        <!-- Cuando el juego esté publicado, pega su enlace en PLAY_URL (abajo, en el script) y este botón aparecerá solo. -->
+        <a class="play" id="playBtn" hidden target="_blank" rel="noopener" data-i="getPlay"></a>
+        <span class="soon" id="soon" data-i="soon"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <h2 data-i="screens"></h2>
+    <div class="shots">
+      <img src="captura_01.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="captura_02.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="captura_03.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="captura_04.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="captura_05.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="captura_06.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="captura_07.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+    </div>
+  </section>
+
+  <section id="legal">
+    <h2 data-i="supportTitle"></h2>
+    <div class="cards">
+      <a class="card" href="privacy.html"><strong data-i="privacy"></strong><span data-i="privacyTxt"></span></a>
+      <a class="card" href="delete-data.html"><strong data-i="delete"></strong><span data-i="deleteTxt"></span></a>
+      <a class="card" href="mailto:xnexoplaystudio@gmail.com"><strong data-i="contact"></strong><span>xnexoplaystudio@gmail.com</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i="rights"></span>
+    <span class="studio">NexoPlay Studio</span>
+  </div>
+</footer>
+
+<script>
+// Enlace de Google Play: déjalo vacío hasta que el juego esté publicado.
+const PLAY_URL = "";
+
+const T = {
+  en:{tagline:"Independent mobile games, made with care.",ourGame:"Our game",gameName:"Blackout",genre:"Logic puzzle · Android",
+    short:"Each tap flips several lights. Plan your moves and turn them all off!",
+    long:"A neon logic puzzle that is easy to learn and hard to master. The fewer taps you need, the more stars you earn.",
+    features:["100 levels, from relaxing to brain-bending","A new daily level every day","Time attack mode","Weekly rankings with podiums and medals","Seasonal events with exclusive rewards","5 languages · no account needed"],
+    soon:"Coming soon to Google Play",getPlay:"Get it on Google Play",screens:"Screenshots",supportTitle:"Support and privacy",
+    privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
+    contact:"Contact",rights:"© 2026 · All rights reserved"},
+  es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestro juego",gameName:"Apagón",genre:"Puzle de lógica · Android",
+    short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
+    long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
+    features:["100 niveles, de relajantes a desafiantes","Un nivel diario nuevo cada día","Modo contrarreloj","Rankings semanales con podios y medallas","Eventos de temporada con recompensas exclusivas","5 idiomas · sin necesidad de cuenta"],
+    soon:"Próximamente en Google Play",getPlay:"Disponible en Google Play",screens:"Capturas",supportTitle:"Soporte y privacidad",
+    privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
+    contact:"Contacto",rights:"© 2026 · Todos los derechos reservados"},
+  pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nosso jogo",gameName:"Apagão",genre:"Puzzle de lógica · Android",
+    short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
+    long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
+    features:["100 níveis, do relaxante ao desafiador","Um nível diário novo todo dia","Modo Contra o Relógio","Rankings semanais com pódios e medalhas","Eventos de temporada com recompensas exclusivas","5 idiomas · sem precisar de conta"],
+    soon:"Em breve no Google Play",getPlay:"Disponível no Google Play",screens:"Capturas de tela",supportTitle:"Suporte e privacidade",
+    privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
+    contact:"Contato",rights:"© 2026 · Todos os direitos reservados"},
+  fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Notre jeu",gameName:"Coupure",genre:"Puzzle de logique · Android",
+    short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
+    long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
+    features:["100 niveaux, des plus détendus aux plus exigeants","Un nouveau niveau du jour chaque jour","Mode contre-la-montre","Classements hebdomadaires avec podiums et médailles","Événements de saison avec récompenses exclusives","5 langues · sans compte"],
+    soon:"Bientôt sur Google Play",getPlay:"Disponible sur Google Play",screens:"Captures d'écran",supportTitle:"Assistance et confidentialité",
+    privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
+    contact:"Contact",rights:"© 2026 · Tous droits réservés"},
+  ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
+    short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
+    long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
+    features:["リラックスから歯ごたえのあるものまで全100レベル","毎日新しいデイリーレベル","タイムアタックモード","表彰台とメダルのある週間ランキング","限定報酬のシーズンイベント","5言語対応 · アカウント登録不要"],
+    soon:"Google Play で近日公開",getPlay:"Google Play で手に入れよう",screens:"スクリーンショット",supportTitle:"サポートとプライバシー",
+    privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
+    contact:"お問い合わせ",rights:"© 2026 · All rights reserved"}
+};
+
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem("lang"); if (s && T[s]) return s; } catch(e){}
+  const n = (navigator.language || "en").slice(0,2).toLowerCase();
+  return T[n] ? n : "en";
+}
+
+function setLang(l){
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
+  document.querySelectorAll("[data-list]").forEach(ul => {
+    ul.innerHTML = "";
+    t[ul.dataset.list].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+  });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll(".shots img").forEach((img,i) => img.alt = t.screens + " " + (i+1));
+  try { localStorage.setItem("lang", l); } catch(e){}
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+if (PLAY_URL) {
+  const p = document.getElementById("playBtn");
+  p.href = PLAY_URL; p.hidden = false;
+  document.getElementById("soon").hidden = true;
+}
+
+
+
+setLang(pickLang());
+</script>
+</body>
+</html>
