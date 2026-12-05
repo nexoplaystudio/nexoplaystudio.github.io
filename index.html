@@ -235,11 +235,11 @@
     <div class="card contact">
       <div class="row">
         <span class="ic am" style="width:40px;height:40px"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-        <div><h3 data-i="contact"></h3><p class="mail">xnexoplaystudio@gmail.com</p></div>
+        <div><h3 data-i="contact"></h3><p class="mail">support@nexoplaystudio.com</p></div>
       </div>
       <div class="btns">
         <button class="b ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span id="copyLbl" data-i="copy"></span></button>
-        <a class="b solid" href="mailto:xnexoplaystudio@gmail.com?subject=NexoPlay%20Studio" data-i="send"></a>
+        <a class="b solid" href="mailto:support@nexoplaystudio.com?subject=NexoPlay%20Studio" data-i="send"></a>
       </div>
     </div>
   </section>
@@ -401,7 +401,7 @@ $("lb").addEventListener("click", e => { if (e.target.id === "lb" || e.target.id
 
 // Copiar correo
 $("copy").addEventListener("click", () => {
-  const mail = "xnexoplaystudio@gmail.com";
+  const mail = "support@nexoplaystudio.com";
   const done = () => { $("copyLbl").textContent = T[lang].copied; setTimeout(() => $("copyLbl").textContent = T[lang].copy, 2200); };
   const legacy = () => { const x = document.createElement("textarea"); x.value = mail; document.body.appendChild(x); x.select();
     try { document.execCommand("copy"); done(); } catch(e){} x.remove(); };
