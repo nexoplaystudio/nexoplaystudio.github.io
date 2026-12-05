@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Notice · NexoPlay Studio</title>
+<meta name="description" content="Legal notice of NexoPlay Studio, developer of Blackout (Apagón).">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d1117;--surface:#141923;--line:rgba(255,255,255,.07);--text:#f1f5f9;--soft:#cbd5e1;--muted:#94a3b8;--amber:#f5b82e}
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--amber)}
+  .wrap{max-width:768px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .bar{height:60px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .home{font-weight:700;font-size:15px;color:var(--text);text-decoration:none}
+  .langs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .langs button{flex:none;border:0;background:none;color:var(--soft);font:600 12px Inter,sans-serif;padding:6px 9px;border-radius:8px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--amber);color:#0b0f17}
+  main{padding:28px 0 56px}
+  h1{margin:0;font-size:26px;letter-spacing:-.01em}
+  .upd{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  section{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  h2{margin:0 0 8px;font-size:17px;color:var(--amber)}
+  p{margin:8px 0 0;color:var(--soft);font-size:15px}
+  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px}
+  dt{color:var(--muted)}
+  dd{margin:0;color:var(--text);word-break:break-word}
+  footer{border-top:1px solid rgba(255,255,255,.06);background:#0a0d12;text-align:center;padding:28px 0;font-size:12px;color:var(--muted)}
+  footer strong{display:block;margin-top:6px;font-size:14px;color:var(--text)}
+  @media (max-width:420px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="home" href="https://nexoplaystudio.com/">NexoPlay Studio</a>
+    <nav class="langs" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button><button data-lang="ja">日本語</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="doc"></main>
+
+<footer><span id="rights"></span><strong>NexoPlay Studio</strong></footer>
+
+<script>
+{
+// ====== DATOS DEL TITULAR: rellena solo estas líneas ======
+// Deben coincidir con los datos de "trader" que pusiste en Play Console.
+const OWNER   = "John Arizaga";
+const ADDRESS = "1329 64th St, Brooklyn, NY 11219";
+const COUNTRY = { en:"United States", es:"Estados Unidos", pt:"Estados Unidos", fr:"États-Unis", ja:"アメリカ合衆国" };
+const LAW     = { en:"the State of New York, United States", es:"del Estado de Nueva York (Estados Unidos)", pt:"do Estado de Nova York (Estados Unidos)", fr:"l'État de New York (États-Unis)", ja:"アメリカ合衆国ニューヨーク州" };
+const PHONE   = "";   // opcional: déjalo vacío "" para no mostrarlo
+const UPDATED = "2026-12-05";
+// ===========================================================
+
+const EMAIL = "support@nexoplaystudio.com";
+const SITE = "https://nexoplaystudio.com";
+const mail = '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>';
+const privacy = l => '<a href="' + SITE + '/privacy.html?lang=' + l + '">';
+const del = l => '<a href="' + SITE + '/delete-data.html?lang=' + l + '">';
+
+const T = {
+  en:{title:"Legal Notice",upd:"Last updated: ",
+    s1:"Provider",name:"Name",trade:"Trade name",addr:"Address",country:"Country",email:"Email",phone:"Phone",web:"Website",
+    tradeV:"NexoPlay Studio (independent developer, sole proprietor)",
+    s2:"Apps",apps:"<b>Blackout</b> (Apagón · Apagão · Coupure · 停電), a puzzle game for Android distributed through Google Play (package com.nexoplaystudio.blackout).",
+    s3:"Intellectual property",ip:"The games, graphics, sounds, texts, logos and the NexoPlay Studio name are the property of the provider unless stated otherwise. They may not be copied, modified or distributed without written permission. Google Play and Android are trademarks of Google LLC.",
+    s4:"Liability",li:"We take care to keep the information on this website accurate and up to date, but we cannot guarantee it is complete or error-free. We are not responsible for the content of external websites linked from here; their owners are.",
+    s5:"Privacy",pr:l=>"How the game uses data is explained in our "+privacy(l)+"Privacy Policy</a>. To request deletion of your data, see "+del(l)+"Delete your data</a>.",
+    s6:"Contact and applicable law",law:c=>"For any question or complaint, write to "+mail+". We usually reply within a few days. This notice is governed by the laws of "+c+", without prejudice to the mandatory consumer rights of your country of residence.",
+    rights:"© 2026 · All rights reserved"},
+  es:{title:"Aviso legal",upd:"Última actualización: ",
+    s1:"Titular",name:"Nombre",trade:"Nombre comercial",addr:"Dirección",country:"País",email:"Correo",phone:"Teléfono",web:"Sitio web",
+    tradeV:"NexoPlay Studio (desarrollador independiente, persona física)",
+    s2:"Aplicaciones",apps:"<b>Apagón</b> (Blackout · Apagão · Coupure · 停電), juego de puzles para Android distribuido en Google Play (paquete com.nexoplaystudio.blackout).",
+    s3:"Propiedad intelectual",ip:"Los juegos, gráficos, sonidos, textos, logotipos y el nombre NexoPlay Studio pertenecen al titular salvo que se indique lo contrario. No se permite copiarlos, modificarlos ni distribuirlos sin autorización por escrito. Google Play y Android son marcas de Google LLC.",
+    s4:"Responsabilidad",li:"Procuramos que la información de este sitio sea correcta y esté actualizada, pero no podemos garantizar que esté completa o libre de errores. No somos responsables del contenido de los sitios externos enlazados; la responsabilidad es de sus propietarios.",
+    s5:"Privacidad",pr:l=>"Cómo usa los datos el juego se explica en nuestra "+privacy(l)+"Política de privacidad</a>. Para pedir que borremos tus datos, consulta "+del(l)+"Borrar tus datos</a>.",
+    s6:"Contacto y ley aplicable",law:c=>"Para cualquier duda o reclamación, escribe a "+mail+". Solemos responder en pocos días. Este aviso se rige por las leyes "+c+", sin perjuicio de los derechos obligatorios del consumidor en tu país de residencia.",
+    rights:"© 2026 · Todos los derechos reservados"},
+  pt:{title:"Aviso legal",upd:"Última atualização: ",
+    s1:"Responsável",name:"Nome",trade:"Nome comercial",addr:"Endereço",country:"País",email:"E-mail",phone:"Telefone",web:"Site",
+    tradeV:"NexoPlay Studio (desenvolvedor independente, pessoa física)",
+    s2:"Aplicativos",apps:"<b>Apagão</b> (Blackout · Apagón · Coupure · 停電), jogo de puzzle para Android distribuído no Google Play (pacote com.nexoplaystudio.blackout).",
+    s3:"Propriedade intelectual",ip:"Os jogos, gráficos, sons, textos, logotipos e o nome NexoPlay Studio pertencem ao responsável, salvo indicação em contrário. Não é permitido copiá-los, modificá-los ou distribuí-los sem autorização por escrito. Google Play e Android são marcas da Google LLC.",
+    s4:"Responsabilidade",li:"Procuramos manter as informações deste site corretas e atualizadas, mas não podemos garantir que estejam completas ou livres de erros. Não somos responsáveis pelo conteúdo de sites externos com links aqui; a responsabilidade é de seus proprietários.",
+    s5:"Privacidade",pr:l=>"Como o jogo usa os dados está explicado na nossa "+privacy(l)+"Política de privacidade</a>. Para pedir a exclusão dos seus dados, veja "+del(l)+"Excluir seus dados</a>.",
+    s6:"Contato e lei aplicável",law:c=>"Para qualquer dúvida ou reclamação, escreva para "+mail+". Costumamos responder em poucos dias. Este aviso é regido pelas leis "+c+", sem prejuízo dos direitos obrigatórios do consumidor no seu país de residência.",
+    rights:"© 2026 · Todos os direitos reservados"},
+  fr:{title:"Mentions légales",upd:"Dernière mise à jour : ",
+    s1:"Éditeur",name:"Nom",trade:"Nom commercial",addr:"Adresse",country:"Pays",email:"E-mail",phone:"Téléphone",web:"Site web",
+    tradeV:"NexoPlay Studio (développeur indépendant, personne physique)",
+    s2:"Applications",apps:"<b>Coupure</b> (Blackout · Apagón · Apagão · 停電), jeu de puzzle pour Android distribué sur Google Play (package com.nexoplaystudio.blackout).",
+    s3:"Propriété intellectuelle",ip:"Les jeux, graphismes, sons, textes, logos et le nom NexoPlay Studio appartiennent à l'éditeur, sauf mention contraire. Toute copie, modification ou diffusion sans autorisation écrite est interdite. Google Play et Android sont des marques de Google LLC.",
+    s4:"Responsabilité",li:"Nous veillons à ce que les informations de ce site soient exactes et à jour, sans pouvoir garantir qu'elles soient complètes ou exemptes d'erreurs. Nous ne sommes pas responsables du contenu des sites externes vers lesquels nous renvoyons ; leurs propriétaires le sont.",
+    s5:"Confidentialité",pr:l=>"L'utilisation des données par le jeu est expliquée dans notre "+privacy(l)+"Politique de confidentialité</a>. Pour demander la suppression de vos données, consultez "+del(l)+"Supprimer vos données</a>.",
+    s6:"Contact et droit applicable",law:c=>"Pour toute question ou réclamation, écrivez à "+mail+". Nous répondons généralement sous quelques jours. Les présentes mentions sont régies par le droit de "+c+", sans préjudice des droits impératifs des consommateurs de votre pays de résidence.",
+    rights:"© 2026 · Tous droits réservés"},
+  ja:{title:"法的表示",upd:"最終更新日:",
+    s1:"運営者",name:"氏名",trade:"屋号",addr:"住所",country:"国",email:"メール",phone:"電話番号",web:"ウェブサイト",
+    tradeV:"NexoPlay Studio(個人のインディー開発者)",
+    s2:"アプリ",apps:"<b>停電</b>(Blackout · Apagón · Apagão · Coupure)、Google Play で配信している Android 向けパズルゲーム(パッケージ名 com.nexoplaystudio.blackout)。",
+    s3:"知的財産権",ip:"ゲーム、グラフィック、サウンド、テキスト、ロゴおよび「NexoPlay Studio」の名称は、別途記載のない限り運営者に帰属します。書面による許可なく複製、改変、配布することを禁じます。Google Play および Android は Google LLC の商標です。",
+    s4:"免責事項",li:"本サイトの情報は正確かつ最新に保つよう努めていますが、その完全性や正確性を保証するものではありません。本サイトからリンクする外部サイトの内容については、各サイトの運営者が責任を負います。",
+    s5:"プライバシー",pr:l=>"ゲームにおけるデータの取り扱いは"+privacy(l)+"プライバシーポリシー</a>をご覧ください。データの削除をご希望の場合は"+del(l)+"データの削除</a>をご確認ください。",
+    s6:"お問い合わせと準拠法",law:c=>"ご質問・ご意見は "+mail+" までご連絡ください。通常、数日以内に返信いたします。本表示は"+c+"の法律に準拠します。ただし、お住まいの国の消費者保護に関する強行規定は妨げられません。",
+    rights:"© 2026 · All rights reserved"}
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function setLang(l){
+  const t = T[l], c = esc(COUNTRY[l] || COUNTRY.en);
+  document.documentElement.lang = l;
+  document.title = t.title + " · NexoPlay Studio";
+  const rows = [[t.name, esc(OWNER)], [t.trade, t.tradeV], [t.addr, esc(ADDRESS)], [t.country, c], [t.email, mail]];
+  if (PHONE) rows.push([t.phone, esc(PHONE)]);
+  rows.push([t.web, '<a href="' + SITE + '">nexoplaystudio.com</a>']);
+  document.getElementById("doc").innerHTML =
+    '<h1>' + t.title + '</h1><p class="upd">' + t.upd + UPDATED + '</p>' +
+    '<section><h2>' + t.s1 + '</h2><dl>' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join("") + '</dl></section>' +
+    '<section><h2>' + t.s2 + '</h2><p>' + t.apps + '</p></section>' +
+    '<section><h2>' + t.s3 + '</h2><p>' + t.ip + '</p></section>' +
+    '<section><h2>' + t.s4 + '</h2><p>' + t.li + '</p></section>' +
+    '<section><h2>' + t.s5 + '</h2><p>' + t.pr(l) + '</p></section>' +
+    '<section><h2>' + t.s6 + '</h2><p>' + t.law(esc(LAW[l] || LAW.en)) + '</p></section>';
+  document.getElementById("rights").textContent = t.rights;
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch(e){}
+}
+
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  try { const s = localStorage.getItem("lang"); if (s && T[s]) return s; } catch(e){}
+  const n = (navigator.language || "en").slice(0,2).toLowerCase();
+  return T[n] ? n : "en";
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(pickLang());
+}
+</script>
+</body>
+</html>
