@@ -117,13 +117,13 @@
   <section id="shots">
     <h2 data-i="screens"></h2>
     <div class="shots">
-      <img src="captura_01.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
-      <img src="captura_02.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
-      <img src="captura_03.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
-      <img src="captura_04.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
-      <img src="captura_05.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
-      <img src="captura_06.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
-      <img src="captura_07.webp" alt="" loading="lazy" width="540" height="960" onerror="shotGone(this)">
+      <img src="en_01.webp" data-n="01" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+      <img src="en_02.webp" data-n="02" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+      <img src="en_03.webp" data-n="03" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+      <img src="en_04.webp" data-n="04" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+      <img src="en_05.webp" data-n="05" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+      <img src="en_06.webp" data-n="06" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+      <img src="en_07.webp" data-n="07" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
     </div>
   </section>
 
@@ -203,7 +203,7 @@ function setLang(l){
     t[ul.dataset.list].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
   });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  document.querySelectorAll(".shots img").forEach((img,i) => img.alt = t.screens + " " + (i+1));
+  document.querySelectorAll(".shots img").forEach((img,i) => { img.src = l + "_" + img.dataset.n + ".webp"; img.alt = t.screens + " " + (i+1); });
   try { localStorage.setItem("lang", l); } catch(e){}
 }
 
