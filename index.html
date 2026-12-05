@@ -8,102 +8,74 @@
 <meta property="og:title" content="NexoPlay Studio">
 <meta property="og:description" content="Independent mobile games. Blackout, a neon logic puzzle.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nexoplaystudio.github.io/">
-<meta property="og:image" content="https://nexoplaystudio.github.io/grafico.jpg">
+<meta property="og:url" content="https://nexoplaystudio.com/">
+<meta property="og:image" content="https://nexoplaystudio.com/grafico.jpg">
 <link rel="icon" href="favicon.png">
-<script>function shotGone(img){img.remove();if(!document.querySelector('.shots img'))document.getElementById('shots').hidden=true;}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#07080f; --panel:#10131f; --line:#1f2436; --text:#e9ecf5; --muted:#9aa3bb;
-    --glow:#ffd84d; --cyan:#4de3ff; --radius:18px;
-  }
-  *{box-sizing:border-box}
+  /* Estilo limpio y sobrio (basado en el modelo), con nuestro emblema, banner e icono */
+  :root{--bg:#0d1117;--surface:#141923;--surface2:#181f2b;--hero:#111621;--line:rgba(255,255,255,.07);
+    --text:#f1f5f9;--soft:#cbd5e1;--muted:#94a3b8;--amber:#f5b82e;--amber2:#fcd34d;--cyan:#38bdf8}
+  *{box-sizing:border-box;min-width:0}
   [hidden]{display:none!important}
-  html{scroll-behavior:smooth;background:#07080f}
-  body{margin:0;background:transparent;color:var(--text);
-    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
-    -webkit-font-smoothing:antialiased}
-  a{color:var(--cyan)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;background:transparent}
+  ::selection{background:var(--amber);color:#0b0f17}
+  a{color:inherit}
+  button{font:inherit}
+  .wrap{max-width:768px;margin:0 auto;padding:0 16px}
+  @media (min-width:640px){.wrap{padding:0 24px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-  /* Marco: toda la página dentro de un panel redondeado */
-  .shell{max-width:1000px;margin:12px auto;border:1px solid var(--line);border-radius:30px;overflow:clip;
-    background:linear-gradient(180deg,rgba(18,23,34,.94),rgba(11,14,22,.94))}
-  @media (max-width:440px){.shell{margin:8px}}
-  header{position:sticky;top:0;z-index:10;background:rgba(14,18,27,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:76px}
-  .brand{flex:none;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:14px;background:#0c1018}
-  .brand img{width:34px;height:34px;object-fit:contain}
-  .langs{display:flex;gap:2px;flex-wrap:nowrap}
-  .langs button{background:none;border:0;color:#c9cfdd;font:600 14px/1 inherit;padding:9px 9px;border-radius:10px;cursor:pointer}
-  @media (max-width:440px){.langs button{padding:9px 6px;font-size:13px}}
+  /* Cabecera fija: emblema · idiomas · sonido */
+  header{position:sticky;top:0;z-index:40;background:rgba(13,17,23,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .bar{height:64px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+  .brand{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;transition:border-color .2s}
+  .brand:hover{border-color:rgba(245,184,46,.5)}
+  .brand img{width:30px;height:30px;object-fit:contain}
+  .langs{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .langs::-webkit-scrollbar{display:none}
+  .langs button{flex:none;border:0;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:color .2s,background .2s}
+  .langs button:hover{color:#fff}
+  .langs button[aria-pressed="true"]{background:var(--amber);color:#0b0f17;font-weight:700}
+  .snd{width:40px;height:40px;border-radius:12px;border:1px solid var(--amber);background:var(--amber);color:#0b0f17;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .1s}
+  .snd:active{transform:scale(.95)}
+  .snd[aria-pressed="false"]{background:var(--surface);border-color:rgba(255,255,255,.1);color:var(--muted)}
+  .snd svg{width:20px;height:20px}
 
-  /* Fondo temático: circuito tenue + resplandores + luces que parpadean */
+  main{padding:8px 0 56px}
+  main>section:not(:first-of-type){margin-top:44px}
+  h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+  @media (min-width:640px){h2{font-size:24px}}
+  .sub{margin:4px 0 0;font-size:14px;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px -12px rgba(0,0,0,.65);transition:border-color .2s,background .2s,transform .18s}
+  a.card:hover,button.card:hover{background:var(--surface2);border-color:rgba(245,184,46,.35)}
+  a.card:active,button.card:active{transform:scale(.992)}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
   .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-    background:
-      radial-gradient(600px 400px at 0% 20%,rgba(77,227,255,.10),transparent 70%),
-      radial-gradient(500px 400px at 100% 60%,rgba(160,100,255,.10),transparent 70%),
-      radial-gradient(500px 360px at 30% 100%,rgba(255,216,77,.07),transparent 70%),
-      var(--bg)}
-  .bg::before{content:"";position:absolute;inset:0;opacity:.35;
+    background:radial-gradient(600px 420px at 0% 25%,rgba(56,189,248,.09),transparent 70%),radial-gradient(520px 420px at 100% 60%,rgba(129,140,248,.09),transparent 70%),radial-gradient(520px 380px at 30% 100%,rgba(245,184,46,.06),transparent 70%)}
+  .bg::before{content:"";position:absolute;inset:0;opacity:.3;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%232a6f8f' stroke-width='1.2'%3E%3Cpath d='M0 40h60l20 20h60M160 60h80M40 0v20l20 20M120 60v60l-20 20H40M40 140v100M180 0v30l-20 20v40l40 40h40M140 160h40l20 20v60M0 200h60l20-20h40'/%3E%3Cg fill='%232a6f8f'%3E%3Ccircle cx='140' cy='60' r='3'/%3E%3Ccircle cx='40' cy='140' r='3'/%3E%3Ccircle cx='200' cy='130' r='3'/%3E%3Ccircle cx='120' cy='200' r='3'/%3E%3Ccircle cx='60' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
-    -webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
-  .bg i{position:absolute;width:14px;height:14px;border-radius:4px;background:var(--glow);opacity:0;
-    box-shadow:0 0 14px 3px rgba(255,216,77,.55);animation:blink 7s infinite}
-  @keyframes blink{0%,100%{opacity:0}8%,30%{opacity:.55}38%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.bg i{animation:none;opacity:.25}}
-  .sound{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--glow);background:var(--glow);color:#141414;cursor:pointer;padding:0}
-  .sound[aria-pressed="false"]{background:transparent;color:var(--glow)}
-  .sound svg{width:24px;height:24px}
-  .langs button[aria-pressed="true"]{color:var(--bg);background:var(--glow)}
-
-  .hero{position:relative;text-align:center;margin:20px 0 10px;padding:14px 14px 26px;border:1px solid var(--line);border-radius:24px;background:rgba(10,13,20,.6)}
-  .hero .banner{display:block;width:100%;height:auto;border-radius:16px;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
-  .hero::before,.hero::after{content:"";position:absolute;bottom:42px;width:clamp(18px,8vw,70px);height:1px}
-  .hero::before{left:0;background:linear-gradient(90deg,transparent,var(--cyan))}
-  .hero::after{right:0;background:linear-gradient(90deg,var(--glow),transparent)}
-  .hero p{padding:0 clamp(20px,9vw,80px)}
-  .hero .logo{width:200px;height:auto;border-radius:24px;box-shadow:0 0 40px rgba(77,227,255,.18)}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .hero h1{margin:18px 0 6px;font-size:clamp(30px,7vw,46px);line-height:1.1}
-  .hero p{margin:10px auto 0;max-width:520px;color:#c9cfdd;font-size:17px}
-
-  section{padding:18px 0}
-  h2{font-size:24px;margin:0 0 18px}
-
-  .game{background:linear-gradient(160deg,#141a2e,#0c0f1a 60%);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .game-top{display:flex;gap:18px;align-items:center}
-  .game-top .ib{flex:none;padding:6px;border:1px solid rgba(255,216,77,.35);border-radius:22px;background:#0c1018}
-  .game-top img{display:block;width:80px;height:80px;border-radius:17px}
-  .game-top h3{margin:0;font-size:26px}
-  .game-top .tag{color:var(--glow);font-weight:600;font-size:14px}
-  .game .short{font-size:18px;font-weight:700;margin:18px 0 8px}
-  .game ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
-  .game li{margin:4px 0}
-  .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .soon{display:inline-block;border:1px dashed var(--glow);color:var(--glow);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
-  .play{display:inline-flex;align-items:center;gap:8px;background:var(--glow);color:#111;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
-
-  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
-  .shots img{flex:none;width:200px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--line);scroll-snap-align:start;background:var(--panel)}
-
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text);text-decoration:none}
-  .card strong{display:block;margin-bottom:4px}
-  .card span{color:var(--muted);font-size:14px}
-  .card:hover,.card:focus{border-color:var(--cyan)}
-
-  footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:14px}
-  footer .studio{display:block;margin-top:6px;color:var(--text);font-weight:700}
+    -webkit-mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000);mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}
+  .bg i{position:absolute;width:12px;height:12px;border-radius:3px;background:var(--amber);opacity:0;box-shadow:0 0 14px 3px rgba(245,184,46,.55);animation:blink 7s infinite}
+  .bg i.c{background:var(--cyan);box-shadow:0 0 14px 3px rgba(56,189,248,.5)}
+  @keyframes blink{0%,100%{opacity:0}8%,30%{opacity:.6}38%{opacity:0}}
+  .hero .banner{animation:glow 5s ease-in-out infinite}
+  @keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}
+  .soon{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,184,46,0)}50%{box-shadow:0 0 18px 0 rgba(245,184,46,.25)}}
+  @media (prefers-reduced-motion:reduce){.bg i,.hero .banner,.soon{animation:none}.bg i{opacity:.25}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true" id="bg"></div>
+<div class="bg" id="bg" aria-hidden="true"></div>
 
-<div class="shell">
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="NexoPlay Studio"><img src="emblema.webp" alt="" onerror="this.remove()"></a>
+    <a class="brand" href="#top" aria-label="NexoPlay Studio"><img src="emblema.webp" alt=""></a>
     <nav class="langs" aria-label="Language">
       <button data-lang="en">EN</button>
       <button data-lang="es">ES</button>
@@ -111,70 +83,192 @@
       <button data-lang="fr">FR</button>
       <button data-lang="ja">日本語</button>
     </nav>
-    <button class="sound" id="snd" aria-label="Sound"></button>
+    <button class="snd" id="snd" aria-label="Sound"></button>
   </div>
 </header>
 
 <main id="top" class="wrap">
-  <div class="hero">
-    <img class="banner" src="banner.webp" srcset="banner_800.webp 800w, banner.webp 1600w" sizes="(max-width:960px) 100vw, 960px" width="1600" height="677" alt="NexoPlay Studio" onerror="this.remove()">
-    <h1 class="sr">NexoPlay Studio</h1>
-    <p data-i="tagline"></p>
-  </div>
 
-  <section id="game">
-    <h2 data-i="ourGame"></h2>
-    <div class="game">
-      <div class="game-top">
-        <span class="ib"><img src="icono.webp" alt="" onerror="this.parentNode.remove()"></span>
+  <!-- Encabezado: nuestro banner -->
+  <style>
+    .hero{position:relative;text-align:center;margin:0 -16px}
+    @media (min-width:640px){.hero{margin:0 -24px}}
+    .hero .banner{display:block;width:100%;height:auto;
+      -webkit-mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+      mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+    .hero p{margin:6px auto 0;padding:0 20px;max-width:460px;font-size:15px;color:var(--soft);line-height:1.6}
+    @media (min-width:640px){.hero p{font-size:16px}}
+  </style>
+  <section class="hero" aria-label="NexoPlay Studio">
+    <img class="banner" src="banner.webp" srcset="banner_800.webp 800w, banner.webp 1600w" sizes="(max-width:768px) 100vw, 720px" width="1600" height="677" alt="NexoPlay Studio">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">NexoPlay Studio</h1>
+    <p data-i="tagline"></p>
+  </section>
+
+  <!-- Nuestro juego -->
+  <style>
+    .game{padding:20px;margin-top:16px}
+    @media (min-width:640px){.game{padding:28px}}
+    .gtop{display:flex;align-items:center;gap:16px}
+    .icon{flex:none;width:80px;height:80px;border-radius:16px;background:#0e131d;border:1px solid rgba(251,191,36,.35);box-shadow:0 10px 15px -3px rgba(0,0,0,.4);overflow:hidden}
+    .icon img{display:block;width:100%;height:100%}
+    .gtop h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+    @media (min-width:640px){.gtop h3{font-size:30px}}
+    .genre{margin:4px 0 0;font-size:14px;font-weight:500;color:var(--amber)}
+    .hook{margin:20px 0 0;font-weight:600;font-size:15px}
+    .desc{margin:12px 0 0;color:var(--soft);font-size:15px}
+    @media (min-width:640px){.hook,.desc{font-size:16px}}
+    .feats{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:14px;color:var(--soft)}
+    .feats li{display:flex;gap:10px;align-items:flex-start}
+    .feats li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--amber)}
+    .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+    .soon{display:inline-flex;padding:10px 20px;border-radius:999px;border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.06);color:var(--amber);font-size:14px;font-weight:600}
+    .play{display:inline-flex;padding:11px 22px;border-radius:999px;background:var(--amber);color:#0b0f17;font-size:14px;font-weight:700;text-decoration:none}
+  </style>
+  <section aria-labelledby="h-game">
+    <h2 id="h-game" data-i="ourGame"></h2>
+    <div class="card game">
+      <div class="gtop">
+        <div class="icon"><img src="icono.webp" alt=""></div>
         <div>
           <h3 data-i="gameName"></h3>
-          <div class="tag" data-i="genre"></div>
+          <p class="genre" data-i="genre"></p>
         </div>
       </div>
-      <p class="short" data-i="short"></p>
-      <p data-i="long"></p>
-      <ul data-list="features"></ul>
+      <p class="hook" data-i="short"></p>
+      <p class="desc" data-i="long"></p>
+      <ul class="feats" data-list="features"></ul>
       <div class="cta">
-        <!-- Cuando el juego esté publicado, pega su enlace en PLAY_URL (abajo, en el script) y este botón aparecerá solo. -->
+        <!-- Cuando el juego esté publicado, pega su enlace en PLAY_URL (en el script) y este botón aparecerá solo. -->
         <a class="play" id="playBtn" hidden target="_blank" rel="noopener" data-i="getPlay"></a>
         <span class="soon" id="soon" data-i="soon"></span>
       </div>
     </div>
   </section>
 
-  <section id="shots">
-    <h2 data-i="screens"></h2>
-    <div class="shots">
-      <img src="en_01.webp" data-n="01" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
-      <img src="en_02.webp" data-n="02" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
-      <img src="en_03.webp" data-n="03" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
-      <img src="en_04.webp" data-n="04" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
-      <img src="en_05.webp" data-n="05" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
-      <img src="en_06.webp" data-n="06" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
-      <img src="en_07.webp" data-n="07" alt="" loading="lazy" width="360" height="640" onerror="shotGone(this)">
+  <!-- Capturas: carrusel horizontal -->
+  <style>
+    .shead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .arrows{display:flex;gap:8px}
+    .arrows button{width:36px;height:36px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.08);color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+    .arrows button:hover{background:#1c2331;color:#fff}
+    .arrows svg{width:16px;height:16px}
+    .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 0 8px}
+    .track::-webkit-scrollbar{display:none}
+    .shot{flex:none;width:185px;padding:10px;text-align:left;cursor:pointer;color:inherit;scroll-snap-align:start;display:flex;flex-direction:column}
+    @media (min-width:640px){.shot{width:210px}}
+    .shot img{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0c111a}
+    .shot span{margin-top:10px;padding:0 4px;font-size:12px;font-weight:500;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .dots{display:flex;justify-content:center;gap:6px;padding-top:2px}
+    .dots i{width:6px;height:6px;border-radius:999px;background:#334155;transition:width .2s,background .2s}
+    .dots i.on{width:20px;background:var(--amber)}
+  </style>
+  <section aria-labelledby="h-shots">
+    <div class="shead">
+      <h2 id="h-shots" data-i="screens"></h2>
+      <div class="arrows">
+        <button id="prev" data-a="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button id="next" data-a="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
     </div>
+    <div class="track" id="track"></div>
+    <div class="dots" id="dots"></div>
   </section>
 
-  <section id="legal">
-    <h2 data-i="supportTitle"></h2>
-    <div class="cards">
-      <a class="card" href="https://nexoplaystudio.github.io/privacy.html"><strong data-i="privacy"></strong><span data-i="privacyTxt"></span></a>
-      <a class="card" href="https://nexoplaystudio.github.io/delete-data.html"><strong data-i="delete"></strong><span data-i="deleteTxt"></span></a>
-      <a class="card" href="mailto:xnexoplaystudio@gmail.com"><strong data-i="contact"></strong><span>xnexoplaystudio@gmail.com</span></a>
+  <!-- Soporte y privacidad -->
+  <style>
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+    @media (min-width:640px){.two{gap:14px}}
+    .lk{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;text-decoration:none}
+    @media (min-width:640px){.lk{padding:20px}}
+    .lk .row{display:flex;align-items:center;gap:10px}
+    .ic{flex:none;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;color:#e2e8f0;transition:color .2s,border-color .2s}
+    .ic.am{color:var(--amber)}
+    .ic svg{width:16px;height:16px}
+    @media (min-width:640px){.ic{width:40px;height:40px}.ic svg{width:20px;height:20px}}
+    .lk:hover .ic{color:var(--amber);border-color:rgba(251,191,36,.35)}
+    .lk h3{margin:0;font-size:13px;font-weight:600;transition:color .2s}
+    .lk:hover h3{color:var(--amber)}
+    .lk p{margin:2px 0 0;font-size:11px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    @media (min-width:640px){.lk h3{font-size:16px}.lk p{font-size:14px}}
+    .go{display:none;flex:none;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.03);place-items:center;color:var(--muted);transition:color .2s,transform .2s}
+    .go svg{width:16px;height:16px}
+    @media (min-width:640px){.go{display:grid}}
+    .lk:hover .go{color:var(--amber);transform:translateX(2px)}
+    .contact{margin-top:14px;padding:16px;display:flex;flex-direction:column;gap:16px}
+    @media (min-width:640px){.contact{padding:20px;flex-direction:row;align-items:center;justify-content:space-between}}
+    .contact .row{display:flex;align-items:center;gap:14px}
+    .contact h3{margin:0;font-size:15px;font-weight:600}
+    .mail{margin:2px 0 0;font-size:13px;color:var(--soft);word-break:break-all;user-select:all}
+    .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (min-width:640px){.btns{display:flex}}
+    .b{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
+    .b:active{transform:scale(.95)}
+    .b.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#e2e8f0}
+    .b.ghost:hover{background:rgba(255,255,255,.09)}
+    .b.solid{background:var(--amber);border:0;color:#0b0f17}
+    .b.solid:hover{background:var(--amber2)}
+    .b svg{width:14px;height:14px}
+  </style>
+  <section aria-labelledby="h-sup">
+    <h2 id="h-sup" data-i="supportTitle"></h2>
+    <p class="sub" data-i="supportSub"></p>
+    <div class="two">
+      <a class="card lk" href="https://nexoplaystudio.com/privacy.html">
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><h3 data-i="privacy"></h3><p data-i="privacyTxt"></p></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="card lk" href="https://nexoplaystudio.com/delete-data.html">
+        <div class="row">
+          <span class="ic am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></span>
+          <div><h3 data-i="delete"></h3><p data-i="deleteTxt"></p></div>
+        </div>
+        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </div>
+    <div class="card contact">
+      <div class="row">
+        <span class="ic am" style="width:40px;height:40px"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+        <div><h3 data-i="contact"></h3><p class="mail">xnexoplaystudio@gmail.com</p></div>
+      </div>
+      <div class="btns">
+        <button class="b ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span id="copyLbl" data-i="copy"></span></button>
+        <a class="b solid" href="mailto:xnexoplaystudio@gmail.com?subject=NexoPlay%20Studio" data-i="send"></a>
+      </div>
     </div>
   </section>
 </main>
 
+<style>
+  footer{border-top:1px solid rgba(255,255,255,.06);background:#0a0d12;text-align:center;padding:32px 0}
+  footer p{margin:0;font-size:12px;color:var(--muted)}
+  footer strong{display:block;margin-top:6px;font-size:14px}
+</style>
 <footer>
-  <div class="wrap">
-    <span data-i="rights"></span>
-    <span class="studio">NexoPlay Studio</span>
-  </div>
+  <p data-i="rights"></p>
+  <strong>NexoPlay Studio</strong>
 </footer>
+
+<!-- Visor de capturas -->
+<style>
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .lb figure{margin:0;max-width:360px;width:100%;background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,.7)}
+  .lb img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:10px}
+  .lb figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 2px;font-size:14px;font-weight:600}
+  .lb button{padding:8px 16px;border-radius:12px;border:0;background:var(--amber);color:#0b0f17;font-size:12px;font-weight:700;cursor:pointer}
+</style>
+<div class="lb" id="lb" hidden>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbCap"></span><button id="lbClose" data-i="close"></button></figcaption>
+  </figure>
 </div>
 
 <script>
+{
 // Enlace de Google Play: déjalo vacío hasta que el juego esté publicado.
 const PLAY_URL = "";
 
@@ -183,38 +277,75 @@ const T = {
     short:"Each tap flips several lights. Plan your moves and turn them all off!",
     long:"A neon logic puzzle that is easy to learn and hard to master. The fewer taps you need, the more stars you earn.",
     features:["100 levels, from relaxing to brain-bending","A new daily level every day","Time attack mode","Weekly rankings with podiums and medals","Seasonal events with exclusive rewards","5 languages · no account needed"],
-    soon:"Coming soon to Google Play",getPlay:"Get it on Google Play",screens:"Screenshots",supportTitle:"Support and privacy",
+    soon:"Coming soon to Google Play",getPlay:"Get it on Google Play",screens:"Screenshots",
+    caps:["Main menu","Gameplay","Levels","Christmas event","Rankings","Profile","Rewards"],
+    supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
-    contact:"Contact",rights:"© 2026 · All rights reserved"},
+    contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",prev:"Previous",next:"Next",sound:"Sound",
+    rights:"© 2026 · All rights reserved"},
   es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestro juego",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
     features:["100 niveles, de relajantes a desafiantes","Un nivel diario nuevo cada día","Modo contrarreloj","Rankings semanales con podios y medallas","Eventos de temporada con recompensas exclusivas","5 idiomas · sin necesidad de cuenta"],
-    soon:"Próximamente en Google Play",getPlay:"Disponible en Google Play",screens:"Capturas",supportTitle:"Soporte y privacidad",
+    soon:"Próximamente en Google Play",getPlay:"Disponible en Google Play",screens:"Capturas",
+    caps:["Menú principal","Partida","Niveles","Evento de Navidad","Rankings","Perfil","Recompensas"],
+    supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
-    contact:"Contacto",rights:"© 2026 · Todos los derechos reservados"},
+    contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",prev:"Anterior",next:"Siguiente",sound:"Sonido",
+    rights:"© 2026 · Todos los derechos reservados"},
   pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nosso jogo",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
     features:["100 níveis, do relaxante ao desafiador","Um nível diário novo todo dia","Modo Contra o Relógio","Rankings semanais com pódios e medalhas","Eventos de temporada com recompensas exclusivas","5 idiomas · sem precisar de conta"],
-    soon:"Em breve no Google Play",getPlay:"Disponível no Google Play",screens:"Capturas de tela",supportTitle:"Suporte e privacidade",
+    soon:"Em breve no Google Play",getPlay:"Disponível no Google Play",screens:"Capturas de tela",
+    caps:["Menu principal","Partida","Níveis","Evento de Natal","Rankings","Perfil","Recompensas"],
+    supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
-    contact:"Contato",rights:"© 2026 · Todos os direitos reservados"},
+    contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",prev:"Anterior",next:"Próxima",sound:"Som",
+    rights:"© 2026 · Todos os direitos reservados"},
   fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Notre jeu",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
     features:["100 niveaux, des plus détendus aux plus exigeants","Un nouveau niveau du jour chaque jour","Mode contre-la-montre","Classements hebdomadaires avec podiums et médailles","Événements de saison avec récompenses exclusives","5 langues · sans compte"],
-    soon:"Bientôt sur Google Play",getPlay:"Disponible sur Google Play",screens:"Captures d'écran",supportTitle:"Assistance et confidentialité",
+    soon:"Bientôt sur Google Play",getPlay:"Disponible sur Google Play",screens:"Captures d'écran",
+    caps:["Menu principal","Partie","Niveaux","Événement de Noël","Classements","Profil","Récompenses"],
+    supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
-    contact:"Contact",rights:"© 2026 · Tous droits réservés"},
+    contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",prev:"Précédente",next:"Suivante",sound:"Son",
+    rights:"© 2026 · Tous droits réservés"},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
     features:["リラックスから歯ごたえのあるものまで全100レベル","毎日新しいデイリーレベル","タイムアタックモード","表彰台とメダルのある週間ランキング","限定報酬のシーズンイベント","5言語対応 · アカウント登録不要"],
-    soon:"Google Play で近日公開",getPlay:"Google Play で手に入れよう",screens:"スクリーンショット",supportTitle:"サポートとプライバシー",
+    soon:"Google Play で近日公開",getPlay:"Google Play で手に入れよう",screens:"スクリーンショット",
+    caps:["メインメニュー","プレイ画面","レベル","クリスマスイベント","ランキング","プロフィール","報酬"],
+    supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
-    contact:"お問い合わせ",rights:"© 2026 · All rights reserved"}
+    contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",prev:"前へ",next:"次へ",sound:"サウンド",
+    rights:"© 2026 · All rights reserved"}
 };
+
+let lang = "en";
+const $ = id => document.getElementById(id);
+const track = $("track"), dots = $("dots");
+
+// Luces del fondo: se encienden y apagan como en el juego
+[[3,14],[94,20],[6,46],[96,56],[2,80],[92,88],[16,32],[84,40],[10,68],[88,74],[48,96],[52,6]].forEach((p,i) => {
+  const d = document.createElement("i"); if (i % 3 === 2) d.className = "c";
+  d.style.left = p[0] + "%"; d.style.top = p[1] + "%";
+  d.style.animationDelay = (i * 0.8) + "s"; d.style.animationDuration = (6 + i % 4) + "s";
+  $("bg").appendChild(d);
+});
+
+// Capturas: 7 por idioma (en_01.webp … ja_07.webp)
+for (let i = 1; i <= 7; i++) {
+  const n = String(i).padStart(2, "0");
+  const b = document.createElement("button");
+  b.className = "card shot"; b.dataset.n = n; b.dataset.k = i - 1;
+  b.innerHTML = '<img loading="lazy" width="360" height="640" alt=""><span></span>';
+  track.appendChild(b);
+  dots.appendChild(document.createElement("i"));
+}
 
 function pickLang(){
   const q = new URLSearchParams(location.search).get("lang");
@@ -225,67 +356,93 @@ function pickLang(){
 }
 
 function setLang(l){
-  const t = T[l];
+  lang = l; const t = T[l];
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
-  document.querySelectorAll("[data-list]").forEach(ul => {
-    ul.innerHTML = "";
-    t[ul.dataset.list].forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
-  });
+  const ul = document.querySelector("[data-list]"); ul.innerHTML = "";
+  t.features.forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  document.querySelectorAll(".shots img").forEach((img,i) => { img.src = l + "_" + img.dataset.n + ".webp"; img.alt = t.screens + " " + (i+1); });
+  track.querySelectorAll(".shot").forEach(b => {
+    const img = b.querySelector("img"), cap = t.caps[b.dataset.k];
+    img.src = l + "_" + b.dataset.n + ".webp"; img.alt = cap; b.querySelector("span").textContent = cap;
+  });
+  $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next);
+  $("snd").setAttribute("aria-label", t.sound);
   try { localStorage.setItem("lang", l); } catch(e){}
 }
 
-document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-
-if (PLAY_URL) {
-  const p = document.getElementById("playBtn");
-  p.href = PLAY_URL; p.hidden = false;
-  document.getElementById("soon").hidden = true;
+// Carrusel: flechas y puntos
+function step(dir){ track.scrollBy({left: dir * (track.querySelector(".shot").offsetWidth + 14), behavior: "smooth"}); }
+function paintDots(){
+  const max = track.scrollWidth - track.clientWidth, k = dots.children.length - 1;
+  const a = max > 0 ? Math.round(track.scrollLeft / max * k) : 0;
+  [...dots.children].forEach((d, i) => d.classList.toggle("on", i === a));
 }
-
-
-
-// Luces del fondo: cuadritos que se encienden y apagan como en el juego
-(function(){
-  const bg=document.getElementById("bg"), pos=[[4,12],[92,18],[8,48],[95,55],[3,82],[90,88],[18,30],[82,38],[12,66],[86,72]];
-  pos.forEach((p,i)=>{const d=document.createElement("i");d.style.left=p[0]+"%";d.style.top=p[1]+"%";
-    d.style.animationDelay=(i*0.9)+"s";d.style.animationDuration=(6+i%4)+"s";bg.appendChild(d);});
-})();
-
-// Sonidos cortos al tocar (generados, sin archivos). Botón 🔊/🔇 para silenciar.
-let AC=null, muted=false;
-try{muted=localStorage.getItem("muted")==="1";}catch(e){}
-const sndBtn=document.getElementById("snd");
-const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
-function paintSnd(){sndBtn.innerHTML=muted?ICON_OFF:ICON_ON;sndBtn.setAttribute("aria-pressed",!muted);}
-function tone(f1,f2,dur,type,vol,delay){
-  if(muted) return;
-  try{
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();
-    o.type=type||"sine";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
-    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.08,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+0.02);
-  }catch(e){}
-}
-const SFX={
-  tap:()=>tone(900,600,0.09,"sine",0.07),
-  lang:()=>{tone(660,660,0.07,"triangle",0.06);tone(990,990,0.09,"triangle",0.06,0.07);},
-  link:()=>{tone(1200,300,0.12,"square",0.03);}
-};
-sndBtn.addEventListener("click",()=>{muted=!muted;try{localStorage.setItem("muted",muted?"1":"0");}catch(e){}paintSnd();if(!muted)SFX.tap();});
-paintSnd();
-document.addEventListener("click",e=>{
-  if(e.target.closest("#snd")) return;
-  if(e.target.closest(".langs button")) SFX.lang();
-  else if(e.target.closest("a.card,a.play,a.brand")) SFX.link();
-  else if(e.target.closest(".shots img,.game")) SFX.tap();
+track.addEventListener("scroll", paintDots, {passive: true});
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+document.addEventListener("keydown", e => {
+  if (!$("lb").hidden) { if (e.key === "Escape") $("lb").hidden = true; return; }
+  if (e.key === "ArrowLeft" && track.matches(":hover")) step(-1);
+  if (e.key === "ArrowRight" && track.matches(":hover")) step(1);
 });
 
+// Visor de capturas
+track.addEventListener("click", e => {
+  const b = e.target.closest(".shot"); if (!b) return;
+  $("lbImg").src = lang + "_" + b.dataset.n + ".webp";
+  $("lbCap").textContent = T[lang].caps[b.dataset.k];
+  $("lb").hidden = false;
+});
+$("lb").addEventListener("click", e => { if (e.target.id === "lb" || e.target.id === "lbClose") $("lb").hidden = true; });
+
+// Copiar correo
+$("copy").addEventListener("click", () => {
+  const mail = "xnexoplaystudio@gmail.com";
+  const done = () => { $("copyLbl").textContent = T[lang].copied; setTimeout(() => $("copyLbl").textContent = T[lang].copy, 2200); };
+  const legacy = () => { const x = document.createElement("textarea"); x.value = mail; document.body.appendChild(x); x.select();
+    try { document.execCommand("copy"); done(); } catch(e){} x.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(mail).then(done, legacy); else legacy();
+});
+
+// Botón de Google Play (aparece solo cuando hay enlace)
+if (PLAY_URL) { $("playBtn").href = PLAY_URL; $("playBtn").hidden = false; $("soon").hidden = true; }
+
+// Sonidos cortos al tocar (generados, sin archivos)
+let AC = null, muted = false;
+try { muted = localStorage.getItem("muted") === "1"; } catch(e){}
+const ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M23 9l-6 6M17 9l6 6"/></svg>';
+function paintSnd(){ $("snd").innerHTML = muted ? OFF : ON; $("snd").setAttribute("aria-pressed", !muted); }
+function tone(f, dur, type, vol, delay){
+  if (muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "triangle"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol || 0.06, t0 + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch(e){}
+}
+const click = f => tone(f, 0.09);
+$("snd").addEventListener("click", () => {
+  muted = !muted; try { localStorage.setItem("muted", muted ? "1" : "0"); } catch(e){}
+  paintSnd(); if (!muted) click(1319);
+});
+document.addEventListener("click", e => {
+  const el = e.target.closest("button,a"); if (!el || el.id === "snd") return;
+  if (el.closest(".langs")) click(784);
+  else if (el.closest(".arrows")) click(587);
+  else if (el.classList.contains("shot")) click(784);
+  else click(880);
+});
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+paintSnd();
 setLang(pickLang());
+paintDots();
+}
 </script>
 </body>
 </html>
