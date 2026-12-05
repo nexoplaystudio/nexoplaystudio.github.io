@@ -249,8 +249,11 @@
   footer{border-top:1px solid rgba(255,255,255,.06);background:#0a0d12;text-align:center;padding:32px 0}
   footer p{margin:0;font-size:12px;color:var(--muted)}
   footer strong{display:block;margin-top:6px;font-size:14px}
+  footer .legal{display:inline-block;margin-bottom:8px;font-size:12px;color:var(--soft);text-decoration:none}
+  footer .legal:hover{color:var(--amber)}
 </style>
 <footer>
+  <a class="legal" id="legalLink" href="https://nexoplaystudio.com/legal.html" data-i="legal"></a>
   <p data-i="rights"></p>
   <strong>NexoPlay Studio</strong>
 </footer>
@@ -285,7 +288,7 @@ const T = {
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
     contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",prev:"Previous",next:"Next",sound:"Sound",
-    rights:"© 2026 · All rights reserved"},
+    rights:"© 2026 · All rights reserved",legal:"Legal notice"},
   es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestro juego",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
@@ -295,7 +298,7 @@ const T = {
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
     contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",prev:"Anterior",next:"Siguiente",sound:"Sonido",
-    rights:"© 2026 · Todos los derechos reservados"},
+    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal"},
   pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nosso jogo",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
@@ -305,7 +308,7 @@ const T = {
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
     contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",prev:"Anterior",next:"Próxima",sound:"Som",
-    rights:"© 2026 · Todos os direitos reservados"},
+    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal"},
   fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Notre jeu",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
@@ -315,7 +318,7 @@ const T = {
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
     contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",prev:"Précédente",next:"Suivante",sound:"Son",
-    rights:"© 2026 · Tous droits réservés"},
+    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales"},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
@@ -325,7 +328,7 @@ const T = {
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
     contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",prev:"前へ",next:"次へ",sound:"サウンド",
-    rights:"© 2026 · All rights reserved"}
+    rights:"© 2026 · All rights reserved",legal:"法的表示"}
 };
 
 let lang = "en";
@@ -371,6 +374,7 @@ function setLang(l){
   });
   $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next);
   $("snd").setAttribute("aria-label", t.sound);
+  $("legalLink").href = "https://nexoplaystudio.com/legal.html?lang=" + l;
   try { localStorage.setItem("lang", l); } catch(e){}
 }
 
