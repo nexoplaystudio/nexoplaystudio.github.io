@@ -44,10 +44,21 @@
   .langs button{flex:none;border:0;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:color .2s,background .2s}
   .langs button:hover{color:#fff}
   .langs button[aria-pressed="true"]{background:var(--amber);color:#0b0f17;font-weight:700}
-  .snd{width:40px;height:40px;border-radius:12px;border:1px solid var(--amber);background:var(--amber);color:#0b0f17;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .1s}
-  .snd:active{transform:scale(.95)}
-  .snd[aria-pressed="false"]{background:var(--surface);border-color:rgba(255,255,255,.1);color:var(--muted)}
-  .snd svg{width:20px;height:20px}
+  /* Botón de menú (en el lugar del antiguo botón de sonido) */
+  .mbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--amber);background:var(--amber);color:#0b0f17;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .1s}
+  .mbtn:hover{background:var(--amber2)}
+  .mbtn:active{transform:scale(.95)}
+  .mbtn svg{width:20px;height:20px}
+  .bar{position:relative}
+  .menu{position:absolute;right:16px;top:calc(100% + 8px);width:min(280px,calc(100vw - 32px));background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;box-shadow:0 20px 40px -12px rgba(0,0,0,.75);z-index:45}
+  @media (min-width:640px){.menu{right:24px}}
+  .menu a,.menu button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:var(--text);font-size:14px;font-weight:500;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+  .menu a:hover,.menu button:hover{background:rgba(255,255,255,.05);color:var(--amber)}
+  .menu a[aria-current="page"]{color:var(--amber)}
+  .menu svg{flex:none;width:18px;height:18px;color:var(--amber)}
+  .menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+  .menu .st{margin-left:auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--amber);color:#0b0f17}
+  .menu .st.off{background:rgba(255,255,255,.08);color:var(--muted)}
 
   main{padding:8px 0 56px}
   main>section:not(:first-of-type){margin-top:44px}
@@ -78,7 +89,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="NexoPlay Studio"><img src="emblema.webp" alt=""></a>
+    <a class="brand" href="#inicio" aria-label="NexoPlay Studio"><img src="emblema.webp" alt=""></a>
     <nav class="langs" aria-label="Language">
       <button data-lang="en">EN</button>
       <button data-lang="es">ES</button>
@@ -86,7 +97,15 @@
       <button data-lang="fr">FR</button>
       <button data-lang="ja">日本語</button>
     </nav>
-    <button class="snd" id="snd" aria-label="Sound"></button>
+    <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="menu" id="menu" hidden>
+      <button id="snd"><svg id="sndIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg><span data-i="sound"></span><span class="st" id="sndSt"></span></button>
+      <hr>
+      <a href="#inicio" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span data-i="home"></span></a>
+      <a href="#legal" data-v="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span data-i="legal"></span></a>
+      <a href="#privacy" data-v="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i="privacy"></span></a>
+      <a href="#delete-data" data-v="delete-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span data-i="delete"></span></a>
+    </div>
   </div>
 </header>
 
@@ -217,14 +236,14 @@
     <h2 id="h-sup" data-i="supportTitle"></h2>
     <p class="sub" data-i="supportSub"></p>
     <div class="two">
-      <a class="card lk" href="https://nexoplaystudio.com/privacy.html">
+      <a class="card lk" href="#privacy">
         <div class="row">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
           <div><h3 data-i="privacy"></h3><p data-i="privacyTxt"></p></div>
         </div>
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
-      <a class="card lk" href="https://nexoplaystudio.com/delete-data.html">
+      <a class="card lk" href="#delete-data">
         <div class="row">
           <span class="ic am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></span>
           <div><h3 data-i="delete"></h3><p data-i="deleteTxt"></p></div>
@@ -245,6 +264,27 @@
   </section>
 </main>
 
+<!-- Páginas de texto dentro de la web: aviso legal, privacidad, borrar datos -->
+<style>
+  .doc{padding-top:20px;padding-bottom:56px}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;padding:6px 0}
+  .back:hover{color:var(--amber)}
+  .back svg{width:16px;height:16px}
+  .doc h1{margin:10px 0 0;font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .doc .upd{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .doc .tag{margin:4px 0 0;font-size:14px;color:var(--amber);font-weight:500}
+  .doc .card{padding:18px 20px;margin-top:14px}
+  .doc h2{margin:0 0 6px;font-size:16px;color:var(--amber)}
+  .doc p,.doc li{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.65}
+  .doc ol{margin:6px 0 0;padding-left:20px}
+  .doc a{color:var(--amber)}
+  .doc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
+  .doc dt{color:var(--muted)}
+  .doc dd{margin:0;word-break:break-word}
+  @media (max-width:420px){.doc dl{grid-template-columns:1fr;gap:2px}.doc dd{margin-bottom:8px}}
+</style>
+<main class="wrap doc" id="doc" hidden></main>
+
 <style>
   footer{border-top:1px solid rgba(255,255,255,.06);background:#0a0d12;text-align:center;padding:32px 0}
   footer p{margin:0;font-size:12px;color:var(--muted)}
@@ -253,7 +293,7 @@
   footer .legal:hover{color:var(--amber)}
 </style>
 <footer>
-  <a class="legal" id="legalLink" href="https://nexoplaystudio.com/legal.html" data-i="legal"></a>
+  <a class="legal" href="#legal" data-i="legal"></a>
   <p data-i="rights"></p>
   <strong>NexoPlay Studio</strong>
 </footer>
@@ -288,7 +328,7 @@ const T = {
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
     contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",prev:"Previous",next:"Next",sound:"Sound",
-    rights:"© 2026 · All rights reserved",legal:"Legal notice"},
+    rights:"© 2026 · All rights reserved",legal:"Legal notice",home:"Home",on:"On",off:"Off",menu:"Menu"},
   es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestro juego",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
@@ -298,7 +338,7 @@ const T = {
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
     contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",prev:"Anterior",next:"Siguiente",sound:"Sonido",
-    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal"},
+    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",on:"Sí",off:"No",menu:"Menú"},
   pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nosso jogo",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
@@ -308,7 +348,7 @@ const T = {
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
     contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",prev:"Anterior",next:"Próxima",sound:"Som",
-    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal"},
+    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",on:"Sim",off:"Não",menu:"Menu"},
   fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Notre jeu",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
@@ -318,7 +358,7 @@ const T = {
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
     contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",prev:"Précédente",next:"Suivante",sound:"Son",
-    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales"},
+    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",home:"Accueil",on:"Oui",off:"Non",menu:"Menu"},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
@@ -328,7 +368,7 @@ const T = {
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
     contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",prev:"前へ",next:"次へ",sound:"サウンド",
-    rights:"© 2026 · All rights reserved",legal:"法的表示"}
+    rights:"© 2026 · All rights reserved",legal:"法的表示",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー"}
 };
 
 let lang = "en";
@@ -373,10 +413,136 @@ function setLang(l){
     img.src = l + "_" + b.dataset.n + ".webp"; img.alt = cap; b.querySelector("span").textContent = cap;
   });
   $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next);
-  $("snd").setAttribute("aria-label", t.sound);
-  $("legalLink").href = "https://nexoplaystudio.com/legal.html?lang=" + l;
+  $("mbtn").setAttribute("aria-label", t.menu);
+  if (typeof paintSnd === "function") paintSnd();
+  if (view !== "home") renderDoc(view, lang);
   try { localStorage.setItem("lang", l); } catch(e){}
 }
+
+
+// ===== Textos de las páginas legales (copiados tal cual de legal.html, privacy.html y delete-data.html) =====
+const PRIV = {"en": {"title": "Privacy Policy", "upd": "Last updated: December 4, 2026. This policy explains what information Blackout (\"the game\"), published by NexoPlay Studio (\"we\"), collects and how it is used.", "items": [["1. Information stored on your device.", "The game does not require an account. Your progress (levels, stars, lightbulbs, settings, chosen avatar, frame, medals and feats) is saved on your device. If you delete the game's data or choose \"Reset progress\" in Settings, it is erased."], ["2. Ranking.", "To show weekly rankings we send to our servers: your nickname, avatar, frame, medals, stars, highest level, Time attack record and your profile privacy choices. We use it only to build rankings and award weekly prizes. Do not use your real name as a nickname."], ["3. Advertising.", "The game shows ads through Google AdMob (optional rewarded ads and ads between levels). AdMob may collect your advertising ID, IP address, device and usage data to serve and measure ads, including personalized ads. See Google's policy at <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>. You can reset or disable your advertising ID, or opt out of ad personalization, in your Android settings. You can remove ads between levels with an in-app purchase."], ["4. Purchases.", "Purchases are processed by Google Play. We do not receive or store your payment details; we only learn that a purchase was completed."], ["5. Feedback and contact.", "If you send a suggestion, bug report or message, it opens your email app. We receive what you choose to send, plus basic game information included in the message, and we use it only to reply and improve the game."], ["6. Children.", "The game is not directed to children under 13, and we do not knowingly collect their personal information. If you believe a child has provided data, contact us and we will delete it."], ["7. Sharing.", "We do not sell your personal information. We share data only with the service providers needed to run the game (hosting for rankings, Google AdMob, Google Play) and when required by law."], ["8. Retention and your rights.", "Ranking data is weekly: it is deleted when the weekly ranking resets, and you can also ask us to delete it sooner. You may ask us to access, correct or delete your data by emailing us. Depending on where you live (for example the EU or UK, under the GDPR) you may have additional rights, including complaining to your data protection authority."], ["9. Security.", "We use reasonable measures to protect data, but no system is completely secure."], ["10. Changes.", "We may update this policy; the date above will change and, for important changes, the game will notify you."], ["11. Contact.", "NexoPlay Studio — <a href=\"mailto:support@nexoplaystudio.com\">support@nexoplaystudio.com</a>."]]}, "es": {"title": "Política de privacidad", "upd": "Última actualización: 4 de diciembre de 2026. Esta política explica qué información recopila Apagón (\"el juego\"), publicado por NexoPlay Studio (\"nosotros\"), y cómo se usa.", "items": [["1. Información guardada en tu dispositivo.", "El juego no exige crear una cuenta. Tu progreso (niveles, estrellas, bombillas, ajustes, avatar, marco, medallas y hazañas) se guarda en tu dispositivo. Si borras los datos del juego o eliges \"Borrar progreso\" en Ajustes, se elimina."], ["2. Ranking.", "Para mostrar los rankings semanales enviamos a nuestros servidores: tu apodo, avatar, marco, medallas, estrellas, nivel más alto, récord Contrarreloj y tus opciones de privacidad del perfil. Solo lo usamos para armar los rankings y entregar los premios semanales. No uses tu nombre real como apodo."], ["3. Publicidad.", "El juego muestra anuncios mediante Google AdMob (anuncios opcionales con recompensa y anuncios entre niveles). AdMob puede recopilar tu identificador de publicidad, dirección IP y datos del dispositivo y de uso para mostrar y medir anuncios, incluidos anuncios personalizados. Consulta la política de Google en <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>. Puedes restablecer o desactivar tu identificador de publicidad, o excluirte de la personalización de anuncios, en los ajustes de Android. Puedes quitar los anuncios entre niveles con una compra dentro de la app."], ["4. Compras.", "Las compras las procesa Google Play. No recibimos ni guardamos tus datos de pago; solo sabemos que la compra se completó."], ["5. Comentarios y contacto.", "Si envías una sugerencia, un reporte de error o un mensaje, se abre tu app de correo. Recibimos lo que decidas enviar, más datos básicos del juego incluidos en el mensaje, y lo usamos solo para responderte y mejorar el juego."], ["6. Menores.", "El juego no está dirigido a menores de 13 años y no recopilamos a sabiendas su información personal. Si crees que un menor nos dio datos, escríbenos y los eliminaremos."], ["7. Compartir datos.", "No vendemos tu información personal. Solo la compartimos con los proveedores necesarios para operar el juego (alojamiento del ranking, Google AdMob, Google Play) y cuando la ley lo exija."], ["8. Conservación y tus derechos.", "Los datos del ranking son semanales: se eliminan cuando el ranking se reinicia cada semana, y también puedes pedirnos que los borremos antes. Puedes solicitar acceso, corrección o eliminación de tus datos escribiéndonos. Según dónde vivas (por ejemplo la UE o el Reino Unido, bajo el RGPD) puedes tener derechos adicionales, incluido reclamar ante tu autoridad de protección de datos."], ["9. Seguridad.", "Aplicamos medidas razonables para proteger los datos, pero ningún sistema es totalmente seguro."], ["10. Cambios.", "Podemos actualizar esta política; cambiará la fecha de arriba y, si el cambio es importante, el juego te avisará."], ["11. Contacto.", "NexoPlay Studio — <a href=\"mailto:support@nexoplaystudio.com\">support@nexoplaystudio.com</a>."]]}, "pt": {"title": "Política de privacidade", "upd": "Última atualização: 4 de dezembro de 2026. Esta política explica quais informações o Apagão (\"o jogo\"), publicado pela NexoPlay Studio (\"nós\"), coleta e como são usadas.", "items": [["1. Informações salvas no seu dispositivo.", "O jogo não exige conta. Seu progresso (níveis, estrelas, lâmpadas, configurações, avatar, moldura, medalhas e façanhas) fica salvo no seu dispositivo. Se você apagar os dados do jogo ou escolher \"Apagar progresso\" em Configurações, ele é excluído."], ["2. Ranking.", "Para mostrar os rankings semanais, enviamos aos nossos servidores: seu apelido, avatar, moldura, medalhas, estrelas, maior nível, recorde Contra o Relógio e suas escolhas de privacidade do perfil. Usamos isso apenas para montar os rankings e entregar os prêmios semanais. Não use seu nome real como apelido."], ["3. Publicidade.", "O jogo exibe anúncios por meio do Google AdMob (anúncios opcionais com recompensa e anúncios entre níveis). O AdMob pode coletar seu identificador de publicidade, endereço IP e dados do dispositivo e de uso para exibir e medir anúncios, inclusive anúncios personalizados. Veja a política do Google em <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>. Você pode redefinir ou desativar seu identificador de publicidade, ou desativar a personalização de anúncios, nas configurações do Android. Você pode remover os anúncios entre níveis com uma compra no app."], ["4. Compras.", "As compras são processadas pelo Google Play. Não recebemos nem armazenamos seus dados de pagamento; apenas sabemos que a compra foi concluída."], ["5. Comentários e contato.", "Se você enviar uma sugestão, um relato de erro ou uma mensagem, seu app de e-mail será aberto. Recebemos o que você decidir enviar, mais dados básicos do jogo incluídos na mensagem, e usamos apenas para responder e melhorar o jogo."], ["6. Crianças.", "O jogo não é direcionado a menores de 13 anos e não coletamos intencionalmente informações pessoais deles. Se você acredita que uma criança nos enviou dados, fale conosco e os excluiremos."], ["7. Compartilhamento.", "Não vendemos suas informações pessoais. Compartilhamos apenas com os provedores necessários para operar o jogo (hospedagem do ranking, Google AdMob, Google Play) e quando a lei exigir."], ["8. Retenção e seus direitos.", "Os dados do ranking são semanais: são excluídos quando o ranking é reiniciado a cada semana, e você também pode pedir que os excluamos antes. Você pode pedir acesso, correção ou exclusão dos seus dados por e-mail. Conforme o local onde você mora (por exemplo, a LGPD no Brasil ou o GDPR na UE), você pode ter direitos adicionais, incluindo reclamar à autoridade de proteção de dados."], ["9. Segurança.", "Adotamos medidas razoáveis para proteger os dados, mas nenhum sistema é totalmente seguro."], ["10. Alterações.", "Podemos atualizar esta política; a data acima mudará e, em mudanças importantes, o jogo avisará você."], ["11. Contato.", "NexoPlay Studio — <a href=\"mailto:support@nexoplaystudio.com\">support@nexoplaystudio.com</a>."]]}, "fr": {"title": "Politique de confidentialité", "upd": "Dernière mise à jour : 4 décembre 2026. Cette politique explique quelles informations Coupure (« le jeu »), publié par NexoPlay Studio (« nous »), collecte et comment elles sont utilisées.", "items": [["1. Informations enregistrées sur votre appareil.", "Le jeu ne nécessite pas de compte. Votre progression (niveaux, étoiles, ampoules, réglages, avatar, cadre, médailles et exploits) est enregistrée sur votre appareil. Si vous effacez les données du jeu ou choisissez « Réinitialiser la progression » dans les Réglages, elle est supprimée."], ["2. Classement.", "Pour afficher les classements hebdomadaires, nous envoyons à nos serveurs : votre pseudo, avatar, cadre, médailles, étoiles, niveau maximal, record Contre la montre et vos choix de confidentialité du profil. Nous l’utilisons uniquement pour établir les classements et attribuer les récompenses hebdomadaires. N’utilisez pas votre vrai nom comme pseudo."], ["3. Publicité.", "Le jeu affiche des publicités via Google AdMob (publicités facultatives avec récompense et publicités entre les niveaux). AdMob peut collecter votre identifiant publicitaire, votre adresse IP et des données sur l’appareil et l’usage pour diffuser et mesurer les publicités, y compris des publicités personnalisées. Consultez la politique de Google : <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>. Vous pouvez réinitialiser ou désactiver votre identifiant publicitaire, ou refuser la personnalisation des publicités, dans les réglages Android. Vous pouvez supprimer les publicités entre les niveaux par un achat dans l’appli."], ["4. Achats.", "Les achats sont traités par Google Play. Nous ne recevons ni ne conservons vos données de paiement ; nous savons seulement que l’achat a été effectué."], ["5. Commentaires et contact.", "Si vous envoyez une suggestion, un signalement de bug ou un message, votre appli de messagerie s’ouvre. Nous recevons ce que vous choisissez d’envoyer, plus des informations de base sur le jeu incluses dans le message, et nous les utilisons uniquement pour vous répondre et améliorer le jeu."], ["6. Enfants.", "Le jeu ne s’adresse pas aux enfants de moins de 13 ans et nous ne collectons pas sciemment leurs informations personnelles. Si vous pensez qu’un enfant nous a transmis des données, contactez-nous et nous les supprimerons."], ["7. Partage.", "Nous ne vendons pas vos informations personnelles. Nous ne les partageons qu’avec les prestataires nécessaires au fonctionnement du jeu (hébergement du classement, Google AdMob, Google Play) et lorsque la loi l’exige."], ["8. Conservation et vos droits.", "Les données du classement sont hebdomadaires : elles sont supprimées à chaque réinitialisation hebdomadaire du classement, et vous pouvez aussi nous demander de les supprimer plus tôt. Vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous écrivant. Selon votre lieu de résidence (par exemple l’UE, au titre du RGPD), vous pouvez disposer de droits supplémentaires, dont celui d’introduire une réclamation auprès de votre autorité de protection des données."], ["9. Sécurité.", "Nous appliquons des mesures raisonnables pour protéger les données, mais aucun système n’est totalement sûr."], ["10. Modifications.", "Nous pouvons mettre à jour cette politique ; la date ci-dessus changera et, pour les changements importants, le jeu vous préviendra."], ["11. Contact.", "NexoPlay Studio — <a href=\"mailto:support@nexoplaystudio.com\">support@nexoplaystudio.com</a>."]]}, "ja": {"title": "プライバシーポリシー", "upd": "最終更新日：2026年12月4日。本ポリシーは、NexoPlay Studio（以下「当社」）が提供する「停電」（以下「本ゲーム」）が取得する情報とその利用方法を説明します。", "items": [["1. 端末に保存される情報。", "本ゲームではアカウント作成は不要です。進行状況（レベル、スター、電球、設定、選んだアバター、フレーム、メダル、偉業）はお使いの端末に保存されます。ゲームのデータを削除するか、設定の「進行をリセット」を選ぶと消去されます。"], ["2. ランキング。", "週間ランキングを表示するため、ニックネーム、アバター、フレーム、メダル、スター数、最高レベル、タイムアタック記録、プロフィールの公開設定を当社のサーバーに送信します。ランキングの作成と週間報酬の付与にのみ利用します。ニックネームに本名は使わないでください。"], ["3. 広告。", "本ゲームはGoogle AdMobを通じて広告（任意のリワード広告とレベル間の広告）を表示します。AdMobは広告の配信と計測（パーソナライズ広告を含む）のため、広告ID、IPアドレス、端末と利用に関するデータを取得する場合があります。Googleのポリシーは <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a> をご覧ください。広告IDのリセットや無効化、広告のパーソナライズの停止は、Androidの設定で行えます。レベル間の広告はアプリ内課金で非表示にできます。"], ["4. 購入。", "購入はGoogle Playが処理します。当社は決済情報を受け取りも保存もせず、購入が完了したことだけを把握します。"], ["5. ご意見・お問い合わせ。", "ご意見、不具合報告、メッセージを送ると、メールアプリが開きます。当社はご自身が送信する内容と、メッセージに含まれる基本的なゲーム情報を受け取り、返信とゲーム改善の目的にのみ使います。"], ["6. お子さま。", "本ゲームは13歳未満のお子さまを対象としておらず、その個人情報を意図的に収集することはありません。お子さまからデータが提供されたとお考えの場合はご連絡ください。削除いたします。"], ["7. 第三者への提供。", "当社は個人情報を販売しません。ゲームの運営に必要なサービス提供者（ランキングのホスティング、Google AdMob、Google Play）と、法令で求められる場合にのみ提供します。"], ["8. 保存期間とお客さまの権利。", "ランキングのデータは週単位で、毎週のリセット時に削除されます。ご希望があれば、それ以前に削除することもできます。データの開示・訂正・削除はメールでご請求いただけます。お住まいの地域により（例：EUのGDPR）、データ保護当局への申立てなど追加の権利がある場合があります。"], ["9. 安全管理。", "データ保護のため合理的な措置を講じますが、完全に安全なシステムはありません。"], ["10. 変更。", "本ポリシーを更新することがあります。上記の日付が変わり、重要な変更はゲーム内でお知らせします。"], ["11. お問い合わせ。", "NexoPlay Studio — <a href=\"mailto:support@nexoplaystudio.com\">support@nexoplaystudio.com</a>。"]]}};
+const DEL = {"en": {"title": "How to request deletion of your data", "intro": "Apagón (Blackout) has no accounts. Your progress is stored on your device. The only data we keep on our servers is your weekly ranking entry (nickname, avatar, frame, medals, stars, highest level, Time attack record and profile privacy choices), which is deleted automatically when the weekly ranking resets.", "steps": ["<b>Data on your device:</b> open the game, go to Settings and choose \"Reset progress\", or uninstall the game.", "<b>Data on our servers (ranking):</b> send an email to <a href=\"mailto:support@nexoplaystudio.com?subject=Delete%20my%20data\">support@nexoplaystudio.com</a> with the subject \"Delete my data\" and include the nickname you used in the game.", "We will delete the data linked to that nickname and confirm by email."]}, "es": {"title": "Cómo pedir que se borren tus datos", "intro": "Apagón no tiene cuentas. Tu progreso se guarda en tu dispositivo. Lo único que conservamos en nuestros servidores es tu entrada del ranking semanal (apodo, avatar, marco, medallas, estrellas, nivel más alto, récord Contrarreloj y opciones de privacidad del perfil), que se elimina sola cuando el ranking se reinicia cada semana.", "steps": ["<b>Datos en tu dispositivo:</b> abre el juego, entra en Ajustes y elige \"Borrar progreso\", o desinstala el juego.", "<b>Datos en nuestros servidores (ranking):</b> escribe a <a href=\"mailto:support@nexoplaystudio.com?subject=Borrar%20mis%20datos\">support@nexoplaystudio.com</a> con el asunto \"Borrar mis datos\" e indica el apodo que usaste en el juego.", "Eliminaremos los datos vinculados a ese apodo y te lo confirmaremos por correo."]}, "pt": {"title": "Como pedir a exclusão dos seus dados", "intro": "O Apagão não tem contas. Seu progresso fica salvo no seu dispositivo. A única coisa que mantemos em nossos servidores é a sua entrada no ranking semanal (apelido, avatar, moldura, medalhas, estrelas, maior nível, recorde Contra o Relógio e escolhas de privacidade do perfil), que é excluída automaticamente quando o ranking é reiniciado a cada semana.", "steps": ["<b>Dados no seu dispositivo:</b> abra o jogo, vá em Configurações e escolha \"Apagar progresso\", ou desinstale o jogo.", "<b>Dados nos nossos servidores (ranking):</b> envie um e-mail para <a href=\"mailto:support@nexoplaystudio.com?subject=Excluir%20meus%20dados\">support@nexoplaystudio.com</a> com o assunto \"Excluir meus dados\" e informe o apelido que você usou no jogo.", "Excluiremos os dados vinculados a esse apelido e confirmaremos por e-mail."]}, "fr": {"title": "Comment demander la suppression de vos données", "intro": "Coupure n’a pas de comptes. Votre progression est enregistrée sur votre appareil. La seule donnée que nous conservons sur nos serveurs est votre entrée du classement hebdomadaire (pseudo, avatar, cadre, médailles, étoiles, niveau maximal, record Contre la montre et choix de confidentialité du profil), supprimée automatiquement à chaque réinitialisation hebdomadaire.", "steps": ["<b>Données sur votre appareil :</b> ouvrez le jeu, allez dans les Réglages et choisissez « Réinitialiser la progression », ou désinstallez le jeu.", "<b>Données sur nos serveurs (classement) :</b> écrivez à <a href=\"mailto:support@nexoplaystudio.com?subject=Supprimer%20mes%20donn%C3%A9es\">support@nexoplaystudio.com</a> avec l’objet « Supprimer mes données » en indiquant le pseudo utilisé dans le jeu.", "Nous supprimerons les données liées à ce pseudo et vous le confirmerons par e-mail."]}, "ja": {"title": "データ削除のリクエスト方法", "intro": "「停電」にはアカウントがありません。進行状況はお使いの端末に保存されます。当社のサーバーに保存されるのは週間ランキングの登録情報（ニックネーム、アバター、フレーム、メダル、スター数、最高レベル、タイムアタック記録、プロフィールの公開設定）のみで、毎週のリセット時に自動的に削除されます。", "steps": ["<b>端末内のデータ:</b>ゲームの設定で「進行をリセット」を選ぶか、ゲームをアンインストールしてください。", "<b>サーバー上のデータ（ランキング）:</b><a href=\"mailto:support@nexoplaystudio.com?subject=%E3%83%87%E3%83%BC%E3%82%BF%E5%89%8A%E9%99%A4\">support@nexoplaystudio.com</a> まで、件名を「データ削除」とし、ゲームで使用したニックネームを記載してご連絡ください。", "そのニックネームに紐づくデータを削除し、メールでお知らせします。"]}};
+const LEGAL = (() => {
+// ====== DATOS DEL TITULAR: rellena solo estas líneas ======
+// Deben coincidir con los datos de "trader" que pusiste en Play Console.
+const OWNER   = "John Arizaga";
+const ADDRESS = "1329 64th St, Brooklyn, NY 11219";
+const COUNTRY = { en:"United States", es:"Estados Unidos", pt:"Estados Unidos", fr:"États-Unis", ja:"アメリカ合衆国" };
+const LAW     = { en:"the State of New York, United States", es:"del Estado de Nueva York (Estados Unidos)", pt:"do Estado de Nova York (Estados Unidos)", fr:"l'État de New York (États-Unis)", ja:"アメリカ合衆国ニューヨーク州" };
+const PHONE   = "";   // opcional: déjalo vacío "" para no mostrarlo
+const UPDATED = "2026-12-05";
+// ===========================================================
+
+const EMAIL = "support@nexoplaystudio.com";
+const SITE = "https://nexoplaystudio.com";
+const mail = '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>';
+const privacy = l => '<a href="#privacy">';
+const del = l => '<a href="#delete-data">';
+
+const LT = {
+  en:{title:"Legal Notice",upd:"Last updated: ",
+    s1:"Provider",name:"Name",trade:"Trade name",addr:"Address",country:"Country",email:"Email",phone:"Phone",web:"Website",
+    tradeV:"NexoPlay Studio (independent developer, sole proprietor)",
+    s2:"Apps",apps:"<b>Blackout</b> (Apagón · Apagão · Coupure · 停電), a puzzle game for Android distributed through Google Play (package com.nexoplaystudio.blackout).",
+    s3:"Intellectual property",ip:"The games, graphics, sounds, texts, logos and the NexoPlay Studio name are the property of the provider unless stated otherwise. They may not be copied, modified or distributed without written permission. Google Play and Android are trademarks of Google LLC.",
+    s4:"Liability",li:"We take care to keep the information on this website accurate and up to date, but we cannot guarantee it is complete or error-free. We are not responsible for the content of external websites linked from here; their owners are.",
+    s5:"Privacy",pr:l=>"How the game uses data is explained in our "+privacy(l)+"Privacy Policy</a>. To request deletion of your data, see "+del(l)+"Delete your data</a>.",
+    s6:"Contact and applicable law",law:c=>"For any question or complaint, write to "+mail+". We usually reply within a few days. This notice is governed by the laws of "+c+", without prejudice to the mandatory consumer rights of your country of residence.",
+    rights:"© 2026 · All rights reserved"},
+  es:{title:"Aviso legal",upd:"Última actualización: ",
+    s1:"Titular",name:"Nombre",trade:"Nombre comercial",addr:"Dirección",country:"País",email:"Correo",phone:"Teléfono",web:"Sitio web",
+    tradeV:"NexoPlay Studio (desarrollador independiente, persona física)",
+    s2:"Aplicaciones",apps:"<b>Apagón</b> (Blackout · Apagão · Coupure · 停電), juego de puzles para Android distribuido en Google Play (paquete com.nexoplaystudio.blackout).",
+    s3:"Propiedad intelectual",ip:"Los juegos, gráficos, sonidos, textos, logotipos y el nombre NexoPlay Studio pertenecen al titular salvo que se indique lo contrario. No se permite copiarlos, modificarlos ni distribuirlos sin autorización por escrito. Google Play y Android son marcas de Google LLC.",
+    s4:"Responsabilidad",li:"Procuramos que la información de este sitio sea correcta y esté actualizada, pero no podemos garantizar que esté completa o libre de errores. No somos responsables del contenido de los sitios externos enlazados; la responsabilidad es de sus propietarios.",
+    s5:"Privacidad",pr:l=>"Cómo usa los datos el juego se explica en nuestra "+privacy(l)+"Política de privacidad</a>. Para pedir que borremos tus datos, consulta "+del(l)+"Borrar tus datos</a>.",
+    s6:"Contacto y ley aplicable",law:c=>"Para cualquier duda o reclamación, escribe a "+mail+". Solemos responder en pocos días. Este aviso se rige por las leyes "+c+", sin perjuicio de los derechos obligatorios del consumidor en tu país de residencia.",
+    rights:"© 2026 · Todos los derechos reservados"},
+  pt:{title:"Aviso legal",upd:"Última atualização: ",
+    s1:"Responsável",name:"Nome",trade:"Nome comercial",addr:"Endereço",country:"País",email:"E-mail",phone:"Telefone",web:"Site",
+    tradeV:"NexoPlay Studio (desenvolvedor independente, pessoa física)",
+    s2:"Aplicativos",apps:"<b>Apagão</b> (Blackout · Apagón · Coupure · 停電), jogo de puzzle para Android distribuído no Google Play (pacote com.nexoplaystudio.blackout).",
+    s3:"Propriedade intelectual",ip:"Os jogos, gráficos, sons, textos, logotipos e o nome NexoPlay Studio pertencem ao responsável, salvo indicação em contrário. Não é permitido copiá-los, modificá-los ou distribuí-los sem autorização por escrito. Google Play e Android são marcas da Google LLC.",
+    s4:"Responsabilidade",li:"Procuramos manter as informações deste site corretas e atualizadas, mas não podemos garantir que estejam completas ou livres de erros. Não somos responsáveis pelo conteúdo de sites externos com links aqui; a responsabilidade é de seus proprietários.",
+    s5:"Privacidade",pr:l=>"Como o jogo usa os dados está explicado na nossa "+privacy(l)+"Política de privacidade</a>. Para pedir a exclusão dos seus dados, veja "+del(l)+"Excluir seus dados</a>.",
+    s6:"Contato e lei aplicável",law:c=>"Para qualquer dúvida ou reclamação, escreva para "+mail+". Costumamos responder em poucos dias. Este aviso é regido pelas leis "+c+", sem prejuízo dos direitos obrigatórios do consumidor no seu país de residência.",
+    rights:"© 2026 · Todos os direitos reservados"},
+  fr:{title:"Mentions légales",upd:"Dernière mise à jour : ",
+    s1:"Éditeur",name:"Nom",trade:"Nom commercial",addr:"Adresse",country:"Pays",email:"E-mail",phone:"Téléphone",web:"Site web",
+    tradeV:"NexoPlay Studio (développeur indépendant, personne physique)",
+    s2:"Applications",apps:"<b>Coupure</b> (Blackout · Apagón · Apagão · 停電), jeu de puzzle pour Android distribué sur Google Play (package com.nexoplaystudio.blackout).",
+    s3:"Propriété intellectuelle",ip:"Les jeux, graphismes, sons, textes, logos et le nom NexoPlay Studio appartiennent à l'éditeur, sauf mention contraire. Toute copie, modification ou diffusion sans autorisation écrite est interdite. Google Play et Android sont des marques de Google LLC.",
+    s4:"Responsabilité",li:"Nous veillons à ce que les informations de ce site soient exactes et à jour, sans pouvoir garantir qu'elles soient complètes ou exemptes d'erreurs. Nous ne sommes pas responsables du contenu des sites externes vers lesquels nous renvoyons ; leurs propriétaires le sont.",
+    s5:"Confidentialité",pr:l=>"L'utilisation des données par le jeu est expliquée dans notre "+privacy(l)+"Politique de confidentialité</a>. Pour demander la suppression de vos données, consultez "+del(l)+"Supprimer vos données</a>.",
+    s6:"Contact et droit applicable",law:c=>"Pour toute question ou réclamation, écrivez à "+mail+". Nous répondons généralement sous quelques jours. Les présentes mentions sont régies par le droit de "+c+", sans préjudice des droits impératifs des consommateurs de votre pays de résidence.",
+    rights:"© 2026 · Tous droits réservés"},
+  ja:{title:"法的表示",upd:"最終更新日:",
+    s1:"運営者",name:"氏名",trade:"屋号",addr:"住所",country:"国",email:"メール",phone:"電話番号",web:"ウェブサイト",
+    tradeV:"NexoPlay Studio(個人のインディー開発者)",
+    s2:"アプリ",apps:"<b>停電</b>(Blackout · Apagón · Apagão · Coupure)、Google Play で配信している Android 向けパズルゲーム(パッケージ名 com.nexoplaystudio.blackout)。",
+    s3:"知的財産権",ip:"ゲーム、グラフィック、サウンド、テキスト、ロゴおよび「NexoPlay Studio」の名称は、別途記載のない限り運営者に帰属します。書面による許可なく複製、改変、配布することを禁じます。Google Play および Android は Google LLC の商標です。",
+    s4:"免責事項",li:"本サイトの情報は正確かつ最新に保つよう努めていますが、その完全性や正確性を保証するものではありません。本サイトからリンクする外部サイトの内容については、各サイトの運営者が責任を負います。",
+    s5:"プライバシー",pr:l=>"ゲームにおけるデータの取り扱いは"+privacy(l)+"プライバシーポリシー</a>をご覧ください。データの削除をご希望の場合は"+del(l)+"データの削除</a>をご確認ください。",
+    s6:"お問い合わせと準拠法",law:c=>"ご質問・ご意見は "+mail+" までご連絡ください。通常、数日以内に返信いたします。本表示は"+c+"の法律に準拠します。ただし、お住まいの国の消費者保護に関する強行規定は妨げられません。",
+    rights:"© 2026 · All rights reserved"}
+};
+
+
+return {LT, OWNER, ADDRESS, COUNTRY, LAW, PHONE, UPDATED, mail, SITE};
+})();
+const escH = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BACK = '<a class="back" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+
+function renderDoc(v, l){
+  const t = T[l]; let h = BACK + escH(t.home) + '</a>';
+  if (v === "legal") {
+    const L = LEGAL, lt = L.LT[l], c = escH(L.COUNTRY[l] || L.COUNTRY.en);
+    const rows = [[lt.name, escH(L.OWNER)], [lt.trade, lt.tradeV], [lt.addr, escH(L.ADDRESS)], [lt.country, c], [lt.email, L.mail]];
+    if (L.PHONE) rows.push([lt.phone, escH(L.PHONE)]);
+    rows.push([lt.web, '<a href="' + L.SITE + '">nexoplaystudio.com</a>']);
+    h += '<h1>' + lt.title + '</h1><p class="upd">' + lt.upd + L.UPDATED + '</p>' +
+      '<section class="card"><h2>' + lt.s1 + '</h2><dl>' + rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join("") + '</dl></section>' +
+      '<section class="card"><h2>' + lt.s2 + '</h2><p>' + lt.apps + '</p></section>' +
+      '<section class="card"><h2>' + lt.s3 + '</h2><p>' + lt.ip + '</p></section>' +
+      '<section class="card"><h2>' + lt.s4 + '</h2><p>' + lt.li + '</p></section>' +
+      '<section class="card"><h2>' + lt.s5 + '</h2><p>' + lt.pr(l) + '</p></section>' +
+      '<section class="card"><h2>' + lt.s6 + '</h2><p>' + lt.law(escH(L.LAW[l] || L.LAW.en)) + '</p></section>';
+    document.title = lt.title + " · NexoPlay Studio";
+  } else if (v === "privacy") {
+    const p = PRIV[l];
+    h += '<h1>' + p.title + '</h1><p class="tag">' + escH(t.gameName) + ' · NexoPlay Studio</p><p class="upd">' + p.upd + '</p>' +
+      p.items.map(it => '<section class="card"><h2>' + it[0] + '</h2><p>' + it[1] + '</p></section>').join("");
+    document.title = p.title + " · NexoPlay Studio";
+  } else {
+    const d = DEL[l];
+    h += '<h1>' + d.title + '</h1><p class="tag">' + escH(t.gameName) + ' · NexoPlay Studio</p>' +
+      '<section class="card"><p>' + d.intro + '</p></section>' +
+      '<section class="card"><ol>' + d.steps.map(x => '<li>' + x + '</li>').join("") + '</ol></section>';
+    document.title = t.delete + " · NexoPlay Studio";
+  }
+  $("doc").innerHTML = h;
+}
+
+// ===== Navegación: #legal, #privacy, #delete-data muestran la página; cualquier otro, el inicio =====
+const VIEWS = ["legal", "privacy", "delete-data"];
+let view = "home";
+function route(scroll){
+  const v = location.hash.slice(1);
+  view = VIEWS.includes(v) ? v : "home";
+  $("top").hidden = view !== "home";
+  $("doc").hidden = view === "home";
+  if (view === "home") document.title = "NexoPlay Studio"; else renderDoc(view, lang);
+  document.querySelectorAll(".menu a[data-v]").forEach(a => { if (a.dataset.v === view) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if (scroll) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => route(true));
+
+// ===== Menú =====
+function openMenu(o){ $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); }
+$("mbtn").addEventListener("click", e => { e.stopPropagation(); openMenu($("menu").hidden); });
+document.addEventListener("click", e => { if (!$("menu").hidden && !e.target.closest("#menu") && !e.target.closest("#mbtn")) openMenu(false); });
+$("menu").addEventListener("click", e => { if (e.target.closest("a")) openMenu(false); });
 
 // Carrusel: flechas y puntos
 function step(dir){ track.scrollBy({left: dir * (track.querySelector(".shot").offsetWidth + 14), behavior: "smooth"}); }
@@ -390,6 +556,7 @@ $("prev").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
 document.addEventListener("keydown", e => {
   if (!$("lb").hidden) { if (e.key === "Escape") $("lb").hidden = true; return; }
+  if (!$("menu").hidden && e.key === "Escape") { openMenu(false); $("mbtn").focus(); return; }
   if (e.key === "ArrowLeft" && track.matches(":hover")) step(-1);
   if (e.key === "ArrowRight" && track.matches(":hover")) step(1);
 });
@@ -420,7 +587,11 @@ let AC = null, muted = false;
 try { muted = localStorage.getItem("muted") === "1"; } catch(e){}
 const ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 const OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M23 9l-6 6M17 9l6 6"/></svg>';
-function paintSnd(){ $("snd").innerHTML = muted ? OFF : ON; $("snd").setAttribute("aria-pressed", !muted); }
+function paintSnd(){
+  $("sndIc").innerHTML = (muted ? OFF : ON).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+  $("snd").setAttribute("aria-pressed", !muted);
+  $("sndSt").textContent = muted ? T[lang].off : T[lang].on; $("sndSt").classList.toggle("off", muted);
+}
 function tone(f, dur, type, vol, delay){
   if (muted) return;
   try {
@@ -446,8 +617,8 @@ document.addEventListener("click", e => {
 });
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-paintSnd();
 setLang(pickLang());
+route(false);
 paintDots();
 }
 </script>
