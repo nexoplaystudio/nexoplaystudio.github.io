@@ -19,8 +19,8 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);
+  html{scroll-behavior:smooth;background:#07080f}
+  body{margin:0;background:transparent;color:var(--text);
     font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
     -webkit-font-smoothing:antialiased}
   a{color:var(--cyan)}
@@ -33,6 +33,22 @@
   .langs{display:flex;gap:4px}
   .langs button{background:none;border:1px solid transparent;color:var(--muted);font:600 13px/1 inherit;padding:7px 8px;border-radius:8px;cursor:pointer}
   @media (max-width:440px){.brand span{display:none}.langs button{padding:7px 6px}}
+
+  /* Fondo temático: circuito tenue + resplandores + luces que parpadean */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+    background:
+      radial-gradient(600px 400px at 0% 20%,rgba(77,227,255,.10),transparent 70%),
+      radial-gradient(500px 400px at 100% 60%,rgba(160,100,255,.10),transparent 70%),
+      radial-gradient(500px 360px at 30% 100%,rgba(255,216,77,.07),transparent 70%),
+      var(--bg)}
+  .bg::before{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%232a6f8f' stroke-width='1.2'%3E%3Cpath d='M0 40h60l20 20h60M160 60h80M40 0v20l20 20M120 60v60l-20 20H40M40 140v100M180 0v30l-20 20v40l40 40h40M140 160h40l20 20v60M0 200h60l20-20h40'/%3E%3Cg fill='%232a6f8f'%3E%3Ccircle cx='140' cy='60' r='3'/%3E%3Ccircle cx='40' cy='140' r='3'/%3E%3Ccircle cx='200' cy='130' r='3'/%3E%3Ccircle cx='120' cy='200' r='3'/%3E%3Ccircle cx='60' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
+  .bg i{position:absolute;width:14px;height:14px;border-radius:4px;background:var(--glow);opacity:0;
+    box-shadow:0 0 14px 3px rgba(255,216,77,.55);animation:blink 7s infinite}
+  @keyframes blink{0%,100%{opacity:0}8%,30%{opacity:.55}38%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.bg i{animation:none;opacity:.25}}
+  .sound{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:15px;line-height:1;padding:0;margin-left:4px}
   .langs button[aria-pressed="true"]{color:var(--bg);background:var(--glow)}
 
   .hero{text-align:center;padding:0 0 8px}
@@ -72,6 +88,7 @@
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true" id="bg"></div>
 
 <header>
   <div class="wrap bar">
@@ -82,6 +99,7 @@
       <button data-lang="pt">PT</button>
       <button data-lang="fr">FR</button>
       <button data-lang="ja">日本語</button>
+      <button class="sound" id="snd" aria-label="Sound">🔊</button>
     </nav>
   </div>
 </header>
@@ -216,6 +234,42 @@ if (PLAY_URL) {
 }
 
 
+
+// Luces del fondo: cuadritos que se encienden y apagan como en el juego
+(function(){
+  const bg=document.getElementById("bg"), pos=[[4,12],[92,18],[8,48],[95,55],[3,82],[90,88],[18,30],[82,38],[12,66],[86,72]];
+  pos.forEach((p,i)=>{const d=document.createElement("i");d.style.left=p[0]+"%";d.style.top=p[1]+"%";
+    d.style.animationDelay=(i*0.9)+"s";d.style.animationDuration=(6+i%4)+"s";bg.appendChild(d);});
+})();
+
+// Sonidos cortos al tocar (generados, sin archivos). Botón 🔊/🔇 para silenciar.
+let AC=null, muted=false;
+try{muted=localStorage.getItem("muted")==="1";}catch(e){}
+const sndBtn=document.getElementById("snd");
+function paintSnd(){sndBtn.textContent=muted?"🔇":"🔊";sndBtn.setAttribute("aria-pressed",!muted);}
+function tone(f1,f2,dur,type,vol,delay){
+  if(muted) return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.08,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+0.02);
+  }catch(e){}
+}
+const SFX={
+  tap:()=>tone(900,600,0.09,"sine",0.07),
+  lang:()=>{tone(660,660,0.07,"triangle",0.06);tone(990,990,0.09,"triangle",0.06,0.07);},
+  link:()=>{tone(1200,300,0.12,"square",0.03);}
+};
+sndBtn.addEventListener("click",()=>{muted=!muted;try{localStorage.setItem("muted",muted?"1":"0");}catch(e){}paintSnd();if(!muted)SFX.tap();});
+paintSnd();
+document.addEventListener("click",e=>{
+  if(e.target.closest("#snd")) return;
+  if(e.target.closest(".langs button")) SFX.lang();
+  else if(e.target.closest("a.card,a.play,a.brand")) SFX.link();
+  else if(e.target.closest(".shots img,.game")) SFX.tap();
+});
 
 setLang(pickLang());
 </script>
