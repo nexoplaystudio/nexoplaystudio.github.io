@@ -146,10 +146,27 @@
     .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
     .soon{display:inline-flex;padding:10px 20px;border-radius:999px;border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.06);color:var(--amber);font-size:14px;font-weight:600}
     .play{display:inline-flex;padding:11px 22px;border-radius:999px;background:var(--amber);color:#0b0f17;font-size:14px;font-weight:700;text-decoration:none}
+    /* Pestañas de juegos */
+    .gtabs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+    .gtabs::-webkit-scrollbar{display:none}
+    .gtab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:var(--surface);color:var(--soft);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+    .gtab:hover{color:#fff}
+    .gtab[aria-selected="true"]{border-color:rgba(245,184,46,.55);color:var(--amber);background:rgba(245,184,46,.07)}
+    .gtab img,.gtab .q{width:26px;height:26px;border-radius:7px;flex:none}
+    .gtab .q{display:grid;place-items:center;background:#0e131d;border:1px solid rgba(245,184,46,.35);color:var(--amber);font-weight:800;font-size:14px}
+    .game.next .icon{display:grid;place-items:center}
+    .game.next .icon svg{width:100%;height:100%}
+    .game.next .icon .glow{animation:qglow 2.8s ease-in-out infinite}
+    @keyframes qglow{0%,100%{opacity:.55}50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.game.next .icon .glow{animation:none}}
   </style>
   <section aria-labelledby="h-game">
     <h2 id="h-game" data-i="ourGame"></h2>
-    <div class="card game">
+    <div class="gtabs" role="tablist" aria-labelledby="h-game">
+      <button class="gtab" role="tab" id="tab-blackout" aria-controls="g-blackout" aria-selected="true"><img src="icono.webp" alt=""><span data-i="gameName"></span></button>
+      <button class="gtab" role="tab" id="tab-next" aria-controls="g-next" aria-selected="false"><span class="q">?</span><span data-i="nextTab"></span></button>
+    </div>
+    <div class="card game" id="g-blackout" role="tabpanel" aria-labelledby="tab-blackout">
       <div class="gtop">
         <div class="icon"><img src="icono.webp" alt=""></div>
         <div>
@@ -165,6 +182,27 @@
         <a class="play" id="playBtn" hidden target="_blank" rel="noopener" data-i="getPlay"></a>
         <span class="soon" id="soon" data-i="soon"></span>
       </div>
+    </div>
+    <!-- Próximo juego: en misterio hasta que Blackout esté publicado en todo el mundo -->
+    <div class="card game next" id="g-next" role="tabpanel" aria-labelledby="tab-next" hidden>
+      <div class="gtop">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <defs><radialGradient id="qg" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#f5b82e" stop-opacity=".45"/><stop offset="1" stop-color="#f5b82e" stop-opacity="0"/></radialGradient></defs>
+            <path d="M8 22h10l6 6M72 22H62l-6 6M8 58h10l6-6M72 58H62l-6-6" fill="none" stroke="#2a3a55" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="8" cy="22" r="2.2" fill="#38bdf8"/><circle cx="72" cy="58" r="2.2" fill="#38bdf8"/><circle cx="72" cy="22" r="2.2" fill="#f5b82e"/><circle cx="8" cy="58" r="2.2" fill="#f5b82e"/>
+            <circle class="glow" cx="40" cy="38" r="26" fill="url(#qg)"/>
+            <text x="40" y="51" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="40" font-weight="800" fill="#f5b82e">?</text>
+          </svg>
+        </div>
+        <div>
+          <h3 data-i="nextName"></h3>
+          <p class="genre" data-i="nextGenre"></p>
+        </div>
+      </div>
+      <p class="hook" data-i="nextHook"></p>
+      <p class="desc" data-i="nextDesc"></p>
+      <div class="cta"><span class="soon" data-i="nextSoon"></span></div>
     </div>
   </section>
 
@@ -319,7 +357,7 @@
 const PLAY_URL = "";
 
 const T = {
-  en:{tagline:"Independent mobile games, made with care.",ourGame:"Our game",gameName:"Blackout",genre:"Logic puzzle · Android",
+  en:{tagline:"Independent mobile games, made with care.",ourGame:"Our games",gameName:"Blackout",genre:"Logic puzzle · Android",
     short:"Each tap flips several lights. Plan your moves and turn them all off!",
     long:"A neon logic puzzle that is easy to learn and hard to master. The fewer taps you need, the more stars you earn.",
     features:["100 levels, from relaxing to brain-bending","A new daily level every day","Time attack mode","Weekly rankings with podiums and medals","Seasonal events with exclusive rewards","5 languages · no account needed"],
@@ -328,8 +366,8 @@ const T = {
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
     contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",prev:"Previous",next:"Next",sound:"Sound",
-    rights:"© 2026 · All rights reserved",legal:"Legal notice",home:"Home",on:"On",off:"Off",menu:"Menu"},
-  es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestro juego",gameName:"Apagón",genre:"Puzle de lógica · Android",
+    rights:"© 2026 · All rights reserved",legal:"Legal notice",home:"Home",on:"On",off:"Off",menu:"Menu",nextTab:"Coming soon",nextName:"New project",nextGenre:"Secret · In development",nextHook:"We're working on something new.",nextDesc:"Our next game is on the way. We'll reveal it soon, stay tuned.",nextSoon:"Coming soon"},
+  es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestros juegos",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
     features:["100 niveles, de relajantes a desafiantes","Un nivel diario nuevo cada día","Modo contrarreloj","Rankings semanales con podios y medallas","Eventos de temporada con recompensas exclusivas","5 idiomas · sin necesidad de cuenta"],
@@ -338,8 +376,8 @@ const T = {
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
     contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",prev:"Anterior",next:"Siguiente",sound:"Sonido",
-    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",on:"Sí",off:"No",menu:"Menú"},
-  pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nosso jogo",gameName:"Apagão",genre:"Puzzle de lógica · Android",
+    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",on:"Sí",off:"No",menu:"Menú",nextTab:"Próximamente",nextName:"Nuevo proyecto",nextGenre:"Secreto · En desarrollo",nextHook:"Estamos trabajando en algo nuevo.",nextDesc:"Nuestro próximo juego ya está en camino. Muy pronto lo revelaremos.",nextSoon:"Próximamente"},
+  pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nossos jogos",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
     features:["100 níveis, do relaxante ao desafiador","Um nível diário novo todo dia","Modo Contra o Relógio","Rankings semanais com pódios e medalhas","Eventos de temporada com recompensas exclusivas","5 idiomas · sem precisar de conta"],
@@ -348,8 +386,8 @@ const T = {
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
     contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",prev:"Anterior",next:"Próxima",sound:"Som",
-    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",on:"Sim",off:"Não",menu:"Menu"},
-  fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Notre jeu",gameName:"Coupure",genre:"Puzzle de logique · Android",
+    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",on:"Sim",off:"Não",menu:"Menu",nextTab:"Em breve",nextName:"Novo projeto",nextGenre:"Segredo · Em desenvolvimento",nextHook:"Estamos trabalhando em algo novo.",nextDesc:"Nosso próximo jogo está a caminho. Em breve vamos revelá-lo.",nextSoon:"Em breve"},
+  fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Nos jeux",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
     features:["100 niveaux, des plus détendus aux plus exigeants","Un nouveau niveau du jour chaque jour","Mode contre-la-montre","Classements hebdomadaires avec podiums et médailles","Événements de saison avec récompenses exclusives","5 langues · sans compte"],
@@ -358,7 +396,7 @@ const T = {
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
     contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",prev:"Précédente",next:"Suivante",sound:"Son",
-    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",home:"Accueil",on:"Oui",off:"Non",menu:"Menu"},
+    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextTab:"Bientôt",nextName:"Nouveau projet",nextGenre:"Secret · En développement",nextHook:"Nous préparons quelque chose de nouveau.",nextDesc:"Notre prochain jeu arrive. Nous le dévoilerons très bientôt.",nextSoon:"Bientôt disponible"},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
@@ -368,7 +406,7 @@ const T = {
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
     contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",prev:"前へ",next:"次へ",sound:"サウンド",
-    rights:"© 2026 · All rights reserved",legal:"法的表示",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー"}
+    rights:"© 2026 · All rights reserved",legal:"法的表示",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextTab:"近日公開",nextName:"新プロジェクト",nextGenre:"シークレット · 開発中",nextHook:"新しいゲームを開発中です。",nextDesc:"次回作を準備中です。近日公開予定、お楽しみに。",nextSoon:"近日公開"}
 };
 
 let lang = "en";
@@ -578,6 +616,14 @@ $("copy").addEventListener("click", () => {
     try { document.execCommand("copy"); done(); } catch(e){} x.remove(); };
   if (navigator.clipboard) navigator.clipboard.writeText(mail).then(done, legacy); else legacy();
 });
+
+// Pestañas de juegos: Blackout / próximo juego
+document.querySelectorAll(".gtab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".gtab").forEach(x => {
+    const on = x === b; x.setAttribute("aria-selected", on);
+    $(x.getAttribute("aria-controls")).hidden = !on;
+  });
+}));
 
 // Botón de Google Play (aparece solo cuando hay enlace)
 if (PLAY_URL) { $("playBtn").href = PLAY_URL; $("playBtn").hidden = false; $("soon").hidden = true; }
