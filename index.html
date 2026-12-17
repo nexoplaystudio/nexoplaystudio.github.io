@@ -146,6 +146,8 @@
     .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
     .soon{display:inline-flex;padding:10px 20px;border-radius:999px;border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.06);color:var(--amber);font-size:14px;font-weight:600}
     .play{display:inline-flex;padding:11px 22px;border-radius:999px;background:var(--amber);color:#0b0f17;font-size:14px;font-weight:700;text-decoration:none}
+    .guidebtn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.07);color:var(--cyan);font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
+    .guidebtn:hover{background:rgba(56,189,248,.14)}
     /* Pestañas de juegos */
     .gtabs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
     .gtabs::-webkit-scrollbar{display:none}
@@ -181,6 +183,8 @@
         <!-- Cuando el juego esté publicado, pega su enlace en PLAY_URL (en el script) y este botón aparecerá solo. -->
         <a class="play" id="playBtn" hidden target="_blank" rel="noopener" data-i="getPlay"></a>
         <span class="soon" id="soon" data-i="soon"></span>
+        <!-- Guía de medallas y secretos de Blackout -->
+        <a class="guidebtn" href="blackout.html" data-i="guide"></a>
       </div>
     </div>
     <!-- Próximo juego: en misterio hasta que Blackout esté publicado en todo el mundo -->
@@ -275,6 +279,8 @@
     .b.ghost:hover{background:rgba(255,255,255,.09)}
     .b.solid{background:var(--amber);border:0;color:#0b0f17}
     .b.solid:hover{background:var(--amber2)}
+    .b.discord{grid-column:1/-1;background:#5865f2;border:0;color:#fff}
+    .b.discord:hover{background:#4752c4}
     .b svg{width:14px;height:14px}
   </style>
   <section aria-labelledby="h-sup">
@@ -304,6 +310,7 @@
       <div class="btns">
         <button class="b ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span id="copyLbl" data-i="copy"></span></button>
         <a class="b solid" href="mailto:contact@nexoplaystudio.com?subject=NexoPlay%20Studio" data-i="send"></a>
+        <a class="b discord" href="https://discord.gg/t7CB9dsKt6" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span data-i="discord"></span></a>
       </div>
     </div>
   </section>
@@ -353,7 +360,9 @@
       <a href="https://www.youtube.com/@xNexoPlayStudio" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
       <a href="https://www.tiktok.com/@nexoplay.studio" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.2c-1.5.1-2.8-.4-4-1.1v6.3c0 3.3-2.6 5.8-5.9 5.8S4.8 18.7 4.8 15.4c0-3.6 3.2-6.2 6.8-5.7v3.3c-1.6-.4-3.4.6-3.4 2.4 0 1.5 1.1 2.6 2.6 2.6s2.6-1.2 2.6-2.7V3h3.2z"/></svg></a>
       <a href="https://www.instagram.com/nexoplaystudio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.facebook.com/share/1CpX8EsYrF/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+      <a href="https://www.facebook.com/NexoPlayStudio" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+      <a href="https://discord.gg/t7CB9dsKt6" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+      <a href="https://www.reddit.com/u/NexoPlayStudio" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.8 10.8 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8A2.2 2.2 0 1 0 3.3 14a4.3 4.3 0 0 0 0 .7c0 3.5 4 6.3 8.7 6.3s8.7-2.8 8.7-6.3a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1.3-1.9zM7 13.6a1.6 1.6 0 1 1 1.6 1.6A1.6 1.6 0 0 1 7 13.6zm8.9 4.2a5.9 5.9 0 0 1-3.9 1.2 5.9 5.9 0 0 1-3.9-1.2.4.4 0 0 1 .6-.6 5 5 0 0 0 3.3 1 5 5 0 0 0 3.3-1 .4.4 0 1 1 .6.6zm-.4-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6z"/></svg></a>
     </div>
   </div>
   <a class="legal" href="#legal" data-i="legal"></a>
@@ -402,8 +411,8 @@ const T = {
     caps:["Main menu","Gameplay","Levels","Christmas event","Rankings","Profile","Rewards"],
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
-    contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",prev:"Previous",next:"Next",sound:"Sound",
-    rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",home:"Home",on:"On",off:"Off",menu:"Menu",nextTab:"Coming soon",nextName:"New project",nextGenre:"Secret · In development",nextHook:"We're working on something new.",nextDesc:"Our next game is on the way. We'll reveal it soon, stay tuned.",nextSoon:"Coming soon"},
+    contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",discord:"Join our Discord",prev:"Previous",next:"Next",sound:"Sound",
+    rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",guide:"🔍 Medals and secrets",home:"Home",on:"On",off:"Off",menu:"Menu",nextTab:"Coming soon",nextName:"New project",nextGenre:"Secret · In development",nextHook:"We're working on something new.",nextDesc:"Our next game is on the way. We'll reveal it soon, stay tuned.",nextSoon:"Coming soon"},
   es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestros juegos",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
@@ -412,8 +421,8 @@ const T = {
     caps:["Menú principal","Partida","Niveles","Evento de Navidad","Rankings","Perfil","Recompensas"],
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
-    contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",prev:"Anterior",next:"Siguiente",sound:"Sonido",
-    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",on:"Sí",off:"No",menu:"Menú",nextTab:"Próximamente",nextName:"Nuevo proyecto",nextGenre:"Secreto · En desarrollo",nextHook:"Estamos trabajando en algo nuevo.",nextDesc:"Nuestro próximo juego ya está en camino. Muy pronto lo revelaremos.",nextSoon:"Próximamente"},
+    contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",discord:"Únete a nuestro Discord",prev:"Anterior",next:"Siguiente",sound:"Sonido",
+    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",guide:"🔍 Medallas y secretos",on:"Sí",off:"No",menu:"Menú",nextTab:"Próximamente",nextName:"Nuevo proyecto",nextGenre:"Secreto · En desarrollo",nextHook:"Estamos trabajando en algo nuevo.",nextDesc:"Nuestro próximo juego ya está en camino. Muy pronto lo revelaremos.",nextSoon:"Próximamente"},
   pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nossos jogos",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
@@ -422,8 +431,8 @@ const T = {
     caps:["Menu principal","Partida","Níveis","Evento de Natal","Rankings","Perfil","Recompensas"],
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
-    contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",prev:"Anterior",next:"Próxima",sound:"Som",
-    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",on:"Sim",off:"Não",menu:"Menu",nextTab:"Em breve",nextName:"Novo projeto",nextGenre:"Segredo · Em desenvolvimento",nextHook:"Estamos trabalhando em algo novo.",nextDesc:"Nosso próximo jogo está a caminho. Em breve vamos revelá-lo.",nextSoon:"Em breve"},
+    contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",discord:"Entre no nosso Discord",prev:"Anterior",next:"Próxima",sound:"Som",
+    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",guide:"🔍 Medalhas e segredos",on:"Sim",off:"Não",menu:"Menu",nextTab:"Em breve",nextName:"Novo projeto",nextGenre:"Segredo · Em desenvolvimento",nextHook:"Estamos trabalhando em algo novo.",nextDesc:"Nosso próximo jogo está a caminho. Em breve vamos revelá-lo.",nextSoon:"Em breve"},
   fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Nos jeux",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
@@ -432,8 +441,8 @@ const T = {
     caps:["Menu principal","Partie","Niveaux","Événement de Noël","Classements","Profil","Récompenses"],
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
-    contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",prev:"Précédente",next:"Suivante",sound:"Son",
-    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextTab:"Bientôt",nextName:"Nouveau projet",nextGenre:"Secret · En développement",nextHook:"Nous préparons quelque chose de nouveau.",nextDesc:"Notre prochain jeu arrive. Nous le dévoilerons très bientôt.",nextSoon:"Bientôt disponible"},
+    contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",discord:"Rejoignez notre Discord",prev:"Précédente",next:"Suivante",sound:"Son",
+    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",guide:"🔍 Médailles et secrets",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextTab:"Bientôt",nextName:"Nouveau projet",nextGenre:"Secret · En développement",nextHook:"Nous préparons quelque chose de nouveau.",nextDesc:"Notre prochain jeu arrive. Nous le dévoilerons très bientôt.",nextSoon:"Bientôt disponible"},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
@@ -442,8 +451,8 @@ const T = {
     caps:["メインメニュー","プレイ画面","レベル","クリスマスイベント","ランキング","プロフィール","報酬"],
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
-    contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",prev:"前へ",next:"次へ",sound:"サウンド",
-    rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextTab:"近日公開",nextName:"新プロジェクト",nextGenre:"シークレット · 開発中",nextHook:"新しいゲームを開発中です。",nextDesc:"次回作を準備中です。近日公開予定、お楽しみに。",nextSoon:"近日公開"}
+    contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",discord:"Discordに参加",prev:"前へ",next:"次へ",sound:"サウンド",
+    rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",guide:"🔍 メダルとシークレット",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextTab:"近日公開",nextName:"新プロジェクト",nextGenre:"シークレット · 開発中",nextHook:"新しいゲームを開発中です。",nextDesc:"次回作を準備中です。近日公開予定、お楽しみに。",nextSoon:"近日公開"}
 };
 
 let lang = "en";
