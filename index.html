@@ -41,7 +41,7 @@
   .brand img{width:30px;height:30px;object-fit:contain}
   .langs{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
   .langs::-webkit-scrollbar{display:none}
-  .langs button{flex:none;border:0;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;transition:color .2s,background .2s}
+  .langs button{flex:none;border:0;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:6px 10px;min-height:44px;min-width:40px;border-radius:8px;cursor:pointer;transition:color .2s,background .2s}
   .langs button:hover{color:#fff}
   .langs button[aria-pressed="true"]{background:var(--amber);color:#0b0f17;font-weight:700}
   /* Botón de menú (en el lugar del antiguo botón de sonido) */
@@ -214,7 +214,7 @@
   <style>
     .shead{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .arrows{display:flex;gap:8px}
-    .arrows button{width:36px;height:36px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.08);color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+    .arrows button{width:44px;height:44px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.08);color:var(--soft);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
     .arrows button:hover{background:#1c2331;color:#fff}
     .arrows svg{width:16px;height:16px}
     .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 0 8px}
@@ -260,7 +260,7 @@
     .lk:hover .ic{color:var(--amber);border-color:rgba(251,191,36,.35)}
     .lk h3{margin:0;font-size:13px;font-weight:600;transition:color .2s}
     .lk:hover h3{color:var(--amber)}
-    .lk p{margin:2px 0 0;font-size:11px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .lk p{margin:2px 0 0;font-size:11px;line-height:1.35;color:var(--muted)}
     @media (min-width:640px){.lk h3{font-size:16px}.lk p{font-size:14px}}
     .go{display:none;flex:none;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.03);place-items:center;color:var(--muted);transition:color .2s,transform .2s}
     .go svg{width:16px;height:16px}
@@ -273,14 +273,12 @@
     .mail{margin:2px 0 0;font-size:13px;color:var(--soft);word-break:break-all;user-select:all}
     .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     @media (min-width:640px){.btns{display:flex}}
-    .b{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
+    .b{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;min-height:44px;border-radius:12px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s}
     .b:active{transform:scale(.95)}
     .b.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#e2e8f0}
     .b.ghost:hover{background:rgba(255,255,255,.09)}
     .b.solid{background:var(--amber);border:0;color:#0b0f17}
     .b.solid:hover{background:var(--amber2)}
-    .b.discord{grid-column:1/-1;background:#5865f2;border:0;color:#fff}
-    .b.discord:hover{background:#4752c4}
     .b svg{width:14px;height:14px}
   </style>
   <section aria-labelledby="h-sup">
@@ -310,7 +308,6 @@
       <div class="btns">
         <button class="b ghost" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span id="copyLbl" data-i="copy"></span></button>
         <a class="b solid" href="mailto:contact@nexoplaystudio.com?subject=NexoPlay%20Studio" data-i="send"></a>
-        <a class="b discord" href="https://discord.gg/t7CB9dsKt6" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span data-i="discord"></span></a>
       </div>
     </div>
   </section>
@@ -341,7 +338,7 @@
   footer{border-top:1px solid rgba(255,255,255,.06);background:#0a0d12;text-align:center;padding:32px 0}
   footer p{margin:0;font-size:12px;color:var(--muted)}
   footer strong{display:block;margin-top:6px;font-size:14px}
-  footer .legal{display:inline-block;margin-bottom:8px;font-size:12px;color:var(--soft);text-decoration:none}
+  footer .legal{display:inline-block;margin-bottom:2px;padding:12px 16px;font-size:12px;color:var(--soft);text-decoration:none}
   footer .legal:hover{color:var(--amber)}
   /* Redes sociales */
   .social{margin:0 auto 26px}
@@ -412,7 +409,7 @@ const T = {
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
     contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",discord:"Join our Discord",prev:"Previous",next:"Next",sound:"Sound",
-    rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",guide:"🔍 Medals and secrets",home:"Home",on:"On",off:"Off",menu:"Menu",nextTab:"Coming soon",nextName:"New project",nextGenre:"Secret · In development",nextHook:"We're working on something new.",nextDesc:"Our next game is on the way. We'll reveal it soon, stay tuned.",nextSoon:"Coming soon"},
+    rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",guide:"📖 Guide and events",home:"Home",on:"On",off:"Off",menu:"Menu",nextTab:"Coming soon",nextName:"New project",nextGenre:"Secret · In development",nextHook:"We're working on something new.",nextDesc:"Our next game is on the way. We'll reveal it soon, stay tuned.",nextSoon:"Coming soon"},
   es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestros juegos",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
@@ -422,7 +419,7 @@ const T = {
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
     contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",discord:"Únete a nuestro Discord",prev:"Anterior",next:"Siguiente",sound:"Sonido",
-    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",guide:"🔍 Medallas y secretos",on:"Sí",off:"No",menu:"Menú",nextTab:"Próximamente",nextName:"Nuevo proyecto",nextGenre:"Secreto · En desarrollo",nextHook:"Estamos trabajando en algo nuevo.",nextDesc:"Nuestro próximo juego ya está en camino. Muy pronto lo revelaremos.",nextSoon:"Próximamente"},
+    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",guide:"📖 Guía y eventos",on:"Sí",off:"No",menu:"Menú",nextTab:"Próximamente",nextName:"Nuevo proyecto",nextGenre:"Secreto · En desarrollo",nextHook:"Estamos trabajando en algo nuevo.",nextDesc:"Nuestro próximo juego ya está en camino. Muy pronto lo revelaremos.",nextSoon:"Próximamente"},
   pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nossos jogos",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
@@ -432,7 +429,7 @@ const T = {
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
     contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",discord:"Entre no nosso Discord",prev:"Anterior",next:"Próxima",sound:"Som",
-    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",guide:"🔍 Medalhas e segredos",on:"Sim",off:"Não",menu:"Menu",nextTab:"Em breve",nextName:"Novo projeto",nextGenre:"Segredo · Em desenvolvimento",nextHook:"Estamos trabalhando em algo novo.",nextDesc:"Nosso próximo jogo está a caminho. Em breve vamos revelá-lo.",nextSoon:"Em breve"},
+    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",guide:"📖 Guia e eventos",on:"Sim",off:"Não",menu:"Menu",nextTab:"Em breve",nextName:"Novo projeto",nextGenre:"Segredo · Em desenvolvimento",nextHook:"Estamos trabalhando em algo novo.",nextDesc:"Nosso próximo jogo está a caminho. Em breve vamos revelá-lo.",nextSoon:"Em breve"},
   fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Nos jeux",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
@@ -442,7 +439,7 @@ const T = {
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
     contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",discord:"Rejoignez notre Discord",prev:"Précédente",next:"Suivante",sound:"Son",
-    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",guide:"🔍 Médailles et secrets",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextTab:"Bientôt",nextName:"Nouveau projet",nextGenre:"Secret · En développement",nextHook:"Nous préparons quelque chose de nouveau.",nextDesc:"Notre prochain jeu arrive. Nous le dévoilerons très bientôt.",nextSoon:"Bientôt disponible"},
+    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",guide:"📖 Guide et événements",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextTab:"Bientôt",nextName:"Nouveau projet",nextGenre:"Secret · En développement",nextHook:"Nous préparons quelque chose de nouveau.",nextDesc:"Notre prochain jeu arrive. Nous le dévoilerons très bientôt.",nextSoon:"Bientôt disponible"},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
@@ -452,7 +449,7 @@ const T = {
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
     contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",discord:"Discordに参加",prev:"前へ",next:"次へ",sound:"サウンド",
-    rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",guide:"🔍 メダルとシークレット",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextTab:"近日公開",nextName:"新プロジェクト",nextGenre:"シークレット · 開発中",nextHook:"新しいゲームを開発中です。",nextDesc:"次回作を準備中です。近日公開予定、お楽しみに。",nextSoon:"近日公開"}
+    rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",guide:"📖 ガイドとイベント",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextTab:"近日公開",nextName:"新プロジェクト",nextGenre:"シークレット · 開発中",nextHook:"新しいゲームを開発中です。",nextDesc:"次回作を準備中です。近日公開予定、お楽しみに。",nextSoon:"近日公開"}
 };
 
 let lang = "en";
