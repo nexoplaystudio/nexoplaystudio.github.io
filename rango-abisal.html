@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rango Abisal · NexoPlay Studio</title>
+<meta name="claude:search" content="Game page for Rango Abisal, a pixel art dungeon RPG for Android in development by NexoPlay Studio. Visitors try the four classes, see the tower zones, bosses and companions in five languages. Dark night look with a glowing blue portal. Also: roguelite landing page.">
+<meta name="description" content="Rango Abisal: RPG de mazmorras para Android de NexoPlay Studio. Elige tu clase, sube la Torre y rompe las reglas con los Fallos del Sistema.">
+<meta property="og:title" content="Rango Abisal · Dungeon RPG">
+<meta property="og:description" content="RPG de mazmorras para Android, en desarrollo por NexoPlay Studio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexoplaystudio.com/rango-abisal.html">
+<meta property="og:image" content="https://nexoplaystudio.com/img/rango/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  /* Rango Abisal: misma base que nexoplaystudio.com, con el arte y los colores del juego */
+  :root{--bg:#0d1117;--surface:#141923;--surface2:#181f2b;--line:rgba(255,255,255,.07);
+    --text:#f1f5f9;--soft:#cbd5e1;--muted:#94a3b8;--amber:#f5b82e;--amber2:#fcd34d;--cyan:#38bdf8}
+  *{box-sizing:border-box;min-width:0}
+  [hidden]{display:none!important}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{margin:0;color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+    background:radial-gradient(600px 420px at 0% 10%,rgba(56,189,248,.08),transparent 70%),radial-gradient(520px 420px at 100% 50%,rgba(129,140,248,.08),transparent 70%),var(--bg)}
+  a{color:inherit}
+  button{font:inherit}
+  .wrap{max-width:768px;margin:0 auto;padding:0 16px}
+  @media (min-width:640px){.wrap{padding:0 24px}}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+  header{position:sticky;top:0;z-index:40;background:rgba(13,17,23,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .bar{height:64px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+  .brand{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;transition:border-color .2s}
+  .brand:hover{border-color:rgba(245,184,46,.5)}
+  .brand img{width:30px;height:30px;object-fit:contain}
+  .langs{display:flex;justify-content:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .langs::-webkit-scrollbar{display:none}
+  .langs button{flex:none;border:0;background:none;color:var(--soft);font-size:12px;font-weight:600;padding:6px 10px;min-height:44px;min-width:40px;border-radius:8px;cursor:pointer;transition:color .2s,background .2s}
+  .langs button:hover{color:#fff}
+  .langs button[aria-pressed="true"]{background:var(--amber);color:#0b0f17;font-weight:700}
+  /* Botón de menú: igual que en la página de inicio */
+  .mbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--amber);background:var(--amber);color:#0b0f17;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .1s}
+  .mbtn:hover{background:var(--amber2)}
+  .mbtn:active{transform:scale(.95)}
+  .mbtn svg{width:20px;height:20px}
+  .bar{position:relative}
+  .menu{position:absolute;right:16px;top:calc(100% + 8px);width:min(280px,calc(100vw - 32px));background:var(--surface);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;box-shadow:0 20px 40px -12px rgba(0,0,0,.75);z-index:45}
+  @media (min-width:640px){.menu{right:24px}}
+  .menu a,.menu button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;color:var(--text);font-size:14px;font-weight:500;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+  .menu a:hover,.menu button:hover{background:rgba(255,255,255,.05);color:var(--amber)}
+  .menu a[aria-current="page"]{color:var(--amber)}
+  .menu svg{flex:none;width:18px;height:18px;color:var(--amber)}
+  .menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+  /* ---- Propio de Rango Abisal ---- */
+  html{color-scheme:dark}
+  body{background:#080c18}
+  h2,h3,p{margin:0}
+  .px{font-family:Silkscreen,Inter,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:0}
+  main h2{font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  main .intro{margin-top:8px;color:var(--soft);max-width:60ch}
+  main section:not(.hero){margin-top:clamp(56px,9vw,88px)}
+  .hook,.intro,main h2{text-wrap:balance}
+  .wide{max-width:1080px;margin:0 auto;padding:0 16px}
+  @media (min-width:640px){.wide{padding:0 24px}}
+
+  /* Portada: la escena del portal */
+  main .hero{position:relative;background:#080c18}
+  .hero .art{display:block;width:100%;height:clamp(340px,62vw,680px);object-fit:cover;object-position:50% 62%}
+  .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(340px,62vw,680px);pointer-events:none;background:linear-gradient(#080c1800 52%,#080c18 99%)}
+  .hero .txt{position:relative;z-index:1;margin-top:-76px;text-align:center}
+  .hero h1{margin:0;font-size:clamp(42px,10vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;text-shadow:0 4px 30px #080c18,0 0 40px rgba(56,189,248,.45)}
+  .hero .genre{margin-top:12px;color:#7dd3fc;font-weight:600;font-size:15px}
+  .hero .hook{margin:16px auto 0;max-width:46ch;font-size:17px;color:var(--soft)}
+  .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .cta>*{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+  .dev{border:1px dashed rgba(245,184,46,.55);background:rgba(245,184,46,.07);color:var(--amber)}
+  .disc{background:#5865f2;color:#fff}.disc:hover{background:#6b77f5}
+
+  /* Clases */
+  .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+  .pick button{min-height:52px;padding:8px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:var(--surface);color:var(--soft);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}
+  .pick button[aria-pressed=true]{border-color:var(--c);color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
+  @media (max-width:520px){.pick{grid-template-columns:1fr 1fr}}
+  .cls{display:grid;margin-top:12px;border-radius:20px;overflow:hidden;border:1px solid var(--c);background:#0d1426}
+  @media (min-width:640px){.cls{grid-template-columns:1fr 1fr}}
+  .stage{position:relative;height:270px;overflow:hidden;border:0;padding:0;cursor:pointer;width:100%;color:inherit;
+    background:radial-gradient(ellipse 46% 15% at 50% 86%,color-mix(in srgb,var(--c) 60%,transparent),transparent),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) 24%,transparent),transparent 65%)}
+  @media (min-width:640px){.stage{height:100%;min-height:360px}}
+  .stage i{position:absolute;left:50%;bottom:9%;width:450px;height:311px;margin-left:-225px;background-size:400% 200%;animation:fr .8s steps(4,jump-none) infinite}
+  .stage.hit i{background-position-y:100%;animation-duration:.42s}
+  @keyframes fr{from{background-position-x:0}to{background-position-x:100%}}
+  .stage span{position:absolute;left:0;right:0;bottom:10px;font-size:13px;color:var(--muted)}
+  .info{padding:22px}
+  .info h3{font-size:22px;color:var(--c)}
+  .info p{margin-top:8px;color:var(--soft)}
+  .bars{display:grid;grid-template-columns:auto minmax(0,1fr) 1ch;gap:7px 12px;align-items:center;margin-top:16px;font-size:14px;color:var(--soft)}
+  .bars div{height:8px;border-radius:2px;background:rgba(255,255,255,.08)}
+  .bars div b{display:block;height:100%;border-radius:2px;background:var(--c);transition:width .25s}
+  .abi{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .abi i{flex:none;width:56px;height:56px;border-radius:9px;background:url(img/rango/habilidades.webp) 0 0/400% 100%}
+  .abi b{display:block}.abi p{margin:0;font-size:14px}
+
+  /* La Torre: una franja por zona */
+  .zona{position:relative;margin-top:18px;border-radius:20px;overflow:hidden;background:#0a0e1a;border:1px solid color-mix(in srgb,var(--z) 35%,transparent)}
+  .zona .esc{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  .zona .jefe{position:absolute;right:0;top:calc((100vw - 32px)*.625 - 188px);width:272px;aspect-ratio:var(--ar);background-size:400% 100%;animation:fr 1s steps(4,jump-none) infinite;margin-right:-34px;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--z) 70%,transparent))}
+  .zona .t{position:relative;padding:18px 18px 20px}
+  .zona .pisos{color:var(--z);font-size:15px}
+  .zona h3{margin-top:4px;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+  .zona .t>p:not(.pisos){margin-top:8px;color:var(--soft)}
+  .cara{display:flex;align-items:center;gap:14px;margin-top:16px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+  .cara i{flex:none;width:76px;height:76px;border-radius:12px;border:1px solid var(--z);background-color:#0a0e1a;background-size:200% 100%}
+  .cara.f2 i{background-position-x:100%}
+  .cara b{display:block}.cara q{display:block;color:var(--soft);font-size:15px}
+  .cara small{color:var(--z);font-size:13px;font-weight:600}
+  @media (min-width:760px){
+    .zona .esc{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+    .zona::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#080c18f2 24%,#080c18a8 48%,#080c1800 72%)}
+    .zona .t{z-index:2;width:52%;min-height:350px;padding:34px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .zona .jefe{z-index:2;top:auto;bottom:-4px;right:7%;margin:0;width:430px}
+  }
+  .mas{margin-top:18px;color:var(--soft)}
+
+  /* Compañeros */
+  .comp{display:grid;gap:12px;margin-top:22px}
+  @media (min-width:640px){.comp{grid-template-columns:repeat(3,1fr)}}
+  .comp article{display:flex;gap:14px;align-items:flex-end;padding:0 16px 0 0;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,#0d1426),#0d1426 70%)}
+  .comp img{flex:none;display:block;width:128px;height:128px}
+  .comp div{align-self:center;padding:14px 0}
+  .comp h3{font-size:19px}.comp small{font-size:14px;color:var(--soft)}
+  .comp q{display:block;margin-top:6px;font-size:15px}
+  @media (min-width:640px){.comp article{flex-direction:column;align-items:center;text-align:center;padding:14px 16px 6px}.comp div{padding:0 0 12px}}
+
+  /* Fallos */
+  .fal{display:grid;gap:12px;margin-top:22px}
+  @media (min-width:640px){.fal{grid-template-columns:repeat(3,1fr)}}
+  .fal article{padding:18px;border-radius:6px;background:#0d1426;border:2px solid var(--c)}
+  .fal i{display:block;width:48px;height:48px;background:url(img/rango/fallos.webp) 0 0/600% 100%;image-rendering:pixelated}
+  .fal small{display:block;margin-top:12px;font-size:14px;color:var(--c)}
+  .fal h3{margin-top:2px;font-size:18px}.fal p{margin-top:6px;color:var(--soft);font-size:15px}
+
+  .feats{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px 28px;color:var(--soft)}
+  @media (min-width:640px){.feats{grid-template-columns:1fr 1fr}}
+  .feats li{display:flex;gap:12px}
+  .feats li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;background:var(--cyan);transform:rotate(45deg)}
+
+  /* Capturas */
+  .sh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:44px;height:44px;border-radius:12px;background:var(--surface);border:1px solid rgba(255,255,255,.1);color:var(--soft);display:grid;place-items:center;cursor:pointer}
+  .arrows button:hover{color:#fff}.arrows svg{width:16px;height:16px}
+  .track{display:flex;gap:14px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .track::-webkit-scrollbar{display:none}
+  .track figure{flex:none;width:min(62vw,232px);margin:0;scroll-snap-align:start}
+  .track button{display:block;width:100%;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden;background:#000;cursor:zoom-in}
+  .track img{display:block;width:100%;height:auto;aspect-ratio:9/16}
+  .track .vacia{display:grid;place-items:center;aspect-ratio:9/16;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.2),transparent 58%),#0c111a;color:#7dd3fc;font-size:80px;line-height:1}
+  .track figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
+  dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}
+  dialog::backdrop{background:rgba(3,5,12,.9)}
+  dialog img{display:block;max-width:94vw;max-height:84vh;height:84vh;width:auto;object-fit:contain;border-radius:14px}
+  dialog nav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+  dialog nav button{min-width:48px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:var(--surface);color:#fff;font-weight:700;cursor:pointer}
+
+  .fin{margin:clamp(56px,9vw,88px) auto 64px;text-align:center}
+  .fin h2+p{margin:8px auto 0;color:var(--soft);max-width:46ch}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="NexoPlay Studio"><img src="emblema.webp" alt=""></a>
+    <nav class="langs" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="es">ES</button>
+      <button data-lang="pt">PT</button>
+      <button data-lang="fr">FR</button>
+      <button data-lang="ja">日本語</button>
+    </nav>
+    <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="menu" id="menu" hidden>
+      <a href="./" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span data-i="home"></span></a>
+      <a href="./#legal" data-v="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span data-i="legal"></span></a>
+      <a href="rango-abisal-privacidad.html" data-v="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i="privacy"></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="art" src="img/rango/zona_final.webp" width="1366" height="768" alt="" data-alt="heroAlt">
+    <div class="wrap txt">
+      <h1 data-i="name">Rango Abisal</h1>
+      <p class="genre" data-i="genre"></p>
+      <p class="hook" data-i="hook"></p>
+      <div class="cta"><span class="dev" data-i="dev"></span></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-cls">
+    <h2 id="h-cls" data-i="clsT"></h2>
+    <p class="intro" data-i="clsI"></p>
+    <div class="pick" id="pick"></div>
+    <div class="cls" id="cls">
+      <button class="stage" id="stage"><i id="spr"></i><span data-i="tap"></span></button>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="wide" aria-labelledby="h-tor">
+    <h2 id="h-tor" data-i="torT"></h2>
+    <p class="intro" data-i="torI"></p>
+    <div id="zonas"></div>
+    <p class="mas" data-i="torM"></p>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-fal">
+    <h2 id="h-fal" data-i="falT"></h2>
+    <p class="intro" data-i="falI"></p>
+    <div class="fal" id="fal"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-com">
+    <h2 id="h-com" data-i="comT"></h2>
+    <p class="intro" data-i="comI"></p>
+    <div class="comp" id="comp"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-mas">
+    <h2 id="h-mas" data-i="masT"></h2>
+    <ul class="feats" id="feats"></ul>
+  </section>
+
+  <!-- Capturas: huecos con «?» hasta tener las definitivas, una serie por idioma. Para mostrarlas, pon su número en CAPS (en el script). -->
+  <section class="wide" id="capturas" aria-labelledby="h-cap">
+    <div class="sh"><h2 id="h-cap" data-i="capT"></h2>
+      <div class="arrows">
+        <button id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div></div>
+    <p class="intro" id="capI" data-i="capI"></p>
+    <div class="track" id="track"></div>
+  </section>
+
+  <div class="wrap fin">
+    <h2 data-i="finT"></h2>
+    <p data-i="finP"></p>
+    <div class="cta"><a class="disc" href="https://discord.gg/t7CB9dsKt6" target="_blank" rel="noopener" data-i="disc"></a></div>
+  </div>
+</main>
+
+<dialog id="lb"><img id="lbImg" alt=""><nav><button id="lbP">‹</button><button id="lbX"></button><button id="lbN">›</button></nav></dialog>
+
+<style>
+  footer{border-top:1px solid rgba(255,255,255,.06);background:#0a0d12;text-align:center;padding:30px 0}
+  footer h2{font-size:16px;margin:0 0 14px}
+  .socials{display:flex;justify-content:center;gap:12px;margin-bottom:22px}
+  .socials a{width:48px;height:48px;border-radius:14px;background:var(--surface);border:1px solid rgba(255,255,255,.09);color:var(--soft);display:grid;place-items:center;transition:color .2s,border-color .2s}
+  .socials a:hover{color:var(--amber);border-color:rgba(245,184,46,.55)}
+  .socials svg{width:22px;height:22px}
+  footer .priv{display:inline-block;padding:12px 16px;font-size:13px;color:var(--soft)}
+  footer p{margin:0;font-size:12px;color:var(--muted)}
+  footer strong{display:block;margin-top:6px;font-size:14px}
+</style>
+<footer>
+  <h2 data-i="follow"></h2>
+  <div class="socials">
+    <a href="https://www.youtube.com/@xNexoPlayStudio" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+    <a href="https://www.tiktok.com/@nexoplay.studio" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.2c-1.5.1-2.8-.4-4-1.1v6.3c0 3.3-2.6 5.8-5.9 5.8S4.8 18.7 4.8 15.4c0-3.6 3.2-6.2 6.8-5.7v3.3c-1.6-.4-3.4.6-3.4 2.4 0 1.5 1.1 2.6 2.6 2.6s2.6-1.2 2.6-2.7V3h3.2z"/></svg></a>
+    <a href="https://www.instagram.com/nexoplaystudio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/NexoPlayStudio" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+      <a href="https://discord.gg/t7CB9dsKt6" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+      <a href="https://www.reddit.com/u/NexoPlayStudio" target="_blank" rel="noopener" aria-label="Reddit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.8 10.8 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8A2.2 2.2 0 1 0 3.3 14a4.3 4.3 0 0 0 0 .7c0 3.5 4 6.3 8.7 6.3s8.7-2.8 8.7-6.3a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1.3-1.9zM7 13.6a1.6 1.6 0 1 1 1.6 1.6A1.6 1.6 0 0 1 7 13.6zm8.9 4.2a5.9 5.9 0 0 1-3.9 1.2 5.9 5.9 0 0 1-3.9-1.2.4.4 0 0 1 .6-.6 5 5 0 0 0 3.3 1 5 5 0 0 0 3.3-1 .4.4 0 1 1 .6.6zm-.4-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6z"/></svg></a>
+  </div>
+  <a class="priv" href="rango-abisal-privacidad.html" data-i="policy"></a>
+  <p data-i="rights"></p>
+  <strong>NexoPlay Studio</strong>
+</footer>
+
+<script>
+{
+// ===== Textos en 5 idiomas. name = nombre del juego en cada idioma; los compañeros no se traducen. =====
+const T = {
+es:{name:"Rango Abisal",genre:"RPG de mazmorras · Android",hook:"La Torre del Abismo surgió en una grieta entre mundos. Con la runa del Sistema puedes subirla y romper sus reglas.",dev:"En desarrollo",heroAlt:"Cuatro aventureros ante un portal de luz azul",
+ clsT:"Elige cómo pelear",clsI:"Cuatro clases con habilidad propia y un árbol de 15 mejoras cada una.",tap:"Toca para atacar",st:["Fuerza","Agilidad","Vitalidad","Inteligencia"],
+ cls:[["Guardián","Su escudo frontal bloquea golpes y guarda lo que absorbe.","Contraolas","Devuelve lo bloqueado como una ola que daña y empuja."],["Caballero Pesado","Mucha vida y armadura, pero lento. Cuanta más armadura, más daño.","Impacto Colosal","Golpe en área que daña y aturde."],["Espadachín","Rápido. En su combo de tres golpes, el tercero es mucho más fuerte.","Corte Relámpago","Embestida invulnerable que corta todo lo que atraviesa."],["Señor de Sombras","Ataca a distancia y deja que sus siervos peleen por él.","Invocar Sombra","Invoca un siervo. Si ya tienes el máximo, los cura a todos."]],
+ torT:"Sube la Torre",torI:"Las salas cambian en cada partida. Cada cinco pisos espera un jefe con dos fases: toca su retrato para ver la segunda.",pisos:"Pisos",f1:"Fase 1",f2:"Fase 2",torM:"Después del piso 20 te espera una elección. Una de las respuestas abre una Torre sin final.",
+ zon:[["Ruinas Rotas","La ciudad que cerró su puerta al Umbral. El Centinela sigue vigilando una puerta que ya no existe.","Centinela Roto","Nadie cruza."],["Jardín de Espinas","Un jardín real que cuidó la grieta con magia hasta que la magia lo devoró.","Reina de Espinas","Quédate en mi jardín."],["Forja Colosal","La forja que fabricó las armas contra el Umbral y no pudo apagarse.","Coloso de Hierro","Nada sale de mi forja sin romperse."],["Vacío del Umbral","Aquí termina el mundo y empieza la grieta. Alguien te espera al final.","Señor del Umbral","Yo estuve donde estás. Vuelve."]],
+ falT:"Rompe las reglas con los Fallos",falI:"Antes de cada piso eliges uno de tres Fallos del Sistema. Se acumulan hasta el final de la partida. Hay 18; estos son tres.",
+ fal:[["Raro","Eco del Escudo","Lo que bloqueas daña a los enemigos cercanos."],["Épico","Contrato Roto","Un siervo extra en cada piso. Pierdes un 20 % de vida máxima."],["Épico","Peso Muerto","Tu armadura se suma como daño a cada golpe."]],
+ comT:"No subes solo",comI:"Desde el piso 5 puedes llevar contigo a un compañero.",com:[["Curandera","Mi luz va donde vayas."],["Tanque","Yo cubro la puerta. Tú, adelante."],["Arquero","Mis flechas, tu camino."]],
+ masT:"Lo que te llevas de cada partida",feats:["Al caer conservas nivel, equipo y materiales","Botín de seis rarezas, con gemas y forja hasta +10","Una Fortaleza que mejoras entre partidas","Seis siervos de sombra por desbloquear","Misiones diarias, 25 logros y rangos de la E a la S","Se puede jugar sin conexión · Previsto en 5 idiomas"],
+ capT:"Capturas",capI:"Imágenes de la versión en desarrollo.",caps:["Menú principal","Combate","Señor del Umbral","Elige tu clase","Mapa de la Torre","La Fortaleza","Jardín de Espinas"],
+ finT:"Sigue el desarrollo",finP:"Contamos los avances en nuestras redes y en Discord.",disc:"Únete a nuestro Discord",policy:"Privacidad de Rango Abisal",follow:"Síguenos",rights:"© 2026 · Todos los derechos reservados",home:"Inicio",legal:"Aviso legal",privacy:"Política de privacidad",menu:"Menú",prev:"Anterior",next:"Siguiente",close:"Cerrar"},
+en:{name:"Abyssal Rank",genre:"Dungeon RPG · Android",hook:"The Tower of the Abyss rose from a rift between worlds. You carry a rune of the System: you can climb it, and break its rules.",dev:"In development",heroAlt:"Four adventurers facing a portal of blue light",
+ clsT:"Choose how you fight",clsI:"Four classes, each with its own ability and a tree of 15 upgrades.",tap:"Tap to attack",st:["Strength","Agility","Vitality","Intelligence"],
+ cls:[["Guardian","A front shield blocks hits and stores what it absorbs.","Counterwave","Releases everything blocked as a wave that damages and pushes."],["Heavy Knight","Lots of health and armor, but slow. More armor means more damage.","Colossal Impact","An area slam that damages and stuns."],["Swordsman","Fast. In the three-hit combo, the third hit is much stronger.","Lightning Slash","An invulnerable dash that cuts through everything in its path."],["Shadow Lord","Attacks from range and lets servants do the fighting.","Summon Shadow","Summons a servant. At the maximum, heals them all."]],
+ torT:"Climb the Tower",torI:"Rooms change every run. Every five floors a two-phase boss is waiting: tap the portrait to see the second phase.",pisos:"Floors",f1:"Phase 1",f2:"Phase 2",torM:"After floor 20 a choice awaits. One of the answers opens a Tower with no end.",
+ zon:[["Broken Ruins","The city that shut its gate to the Threshold. The Sentinel still guards a gate that no longer exists.","Broken Sentinel","No one crosses."],["Garden of Thorns","A royal garden that tended the rift with magic, until the magic devoured it.","Queen of Thorns","Stay in my garden."],["Colossal Forge","The forge that made the weapons against the Threshold and could never go cold.","Iron Colossus","Nothing leaves my forge unbroken."],["Void of the Threshold","Here the world ends and the rift begins. Someone is waiting for you at the end.","Lord of the Threshold","I stood where you stand. Turn back."]],
+ falT:"Break the rules with Glitches",falI:"Before each floor you pick one of three System Glitches. They stack until the run ends. There are 18; here are three.",
+ fal:[["Rare","Shield Echo","What you block damages nearby enemies."],["Epic","Broken Contract","An extra servant on every floor. You lose 20% of your maximum health."],["Epic","Dead Weight","Your armor is added as damage to every hit."]],
+ comT:"You don't climb alone",comI:"From floor 5 you can bring a companion with you.",com:[["Healer","My light goes where you go."],["Tank","I'll hold the door. You go on."],["Archer","My arrows, your path."]],
+ masT:"What you keep from every run",feats:["When you fall, you keep your level, gear and materials","Loot in six rarities, with gems and forging up to +10","A Fortress you improve between runs","Six shadow servants to unlock","Daily missions, 25 achievements and ranks from E to S","Playable offline · Planned in 5 languages"],
+ capT:"Screenshots",capI:"Images from the version in development.",caps:["Main menu","Combat","Lord of the Threshold","Choose your class","Tower map","The Fortress","Garden of Thorns"],
+ finT:"Follow development",finP:"We share progress on our social channels and on Discord.",disc:"Join our Discord",policy:"Abyssal Rank privacy policy",follow:"Follow us",rights:"© 2026 · All rights reserved",home:"Home",legal:"Legal notice",privacy:"Privacy policy",menu:"Menu",prev:"Previous",next:"Next",close:"Close"},
+pt:{name:"Rank Abissal",genre:"RPG de masmorras · Android",hook:"A Torre do Abismo surgiu em uma fenda entre mundos. Você carrega uma runa do Sistema: pode subi-la, e quebrar suas regras.",dev:"Em desenvolvimento",heroAlt:"Quatro aventureiros diante de um portal de luz azul",
+ clsT:"Escolha como lutar",clsI:"Quatro classes com habilidade própria e uma árvore de 15 melhorias cada.",tap:"Toque para atacar",st:["Força","Agilidade","Vitalidade","Inteligência"],
+ cls:[["Guardião","Seu escudo frontal bloqueia golpes e guarda o que absorve.","Contraonda","Devolve o que foi bloqueado como uma onda que fere e empurra."],["Cavaleiro Pesado","Muita vida e armadura, mas lento. Quanto mais armadura, mais dano.","Impacto Colossal","Golpe em área que fere e atordoa."],["Espadachim","Rápido. No combo de três golpes, o terceiro é muito mais forte.","Corte Relâmpago","Investida invulnerável que corta tudo o que atravessa."],["Senhor das Sombras","Ataca à distância e deixa seus servos lutarem por ele.","Invocar Sombra","Invoca um servo. Se já tiver o máximo, cura todos eles."]],
+ torT:"Suba a Torre",torI:"As salas mudam a cada partida. A cada cinco andares há um chefe com duas fases: toque no retrato para ver a segunda.",pisos:"Andares",f1:"Fase 1",f2:"Fase 2",torM:"Depois do andar 20, uma escolha espera por você. Uma das respostas abre uma Torre sem fim.",
+ zon:[["Ruínas Partidas","A cidade que fechou sua porta ao Limiar. O Sentinela ainda vigia uma porta que não existe mais.","Sentinela Partido","Ninguém passa."],["Jardim de Espinhos","Um jardim real que cuidou da fenda com magia, até a magia devorá-lo.","Rainha dos Espinhos","Fique no meu jardim."],["Forja Colossal","A forja que fez as armas contra o Limiar e não pôde se apagar.","Colosso de Ferro","Nada sai da minha forja sem se quebrar."],["Vazio do Limiar","Aqui termina o mundo e começa a fenda. Alguém espera por você no fim.","Senhor do Limiar","Eu estive onde você está. Volte."]],
+ falT:"Quebre as regras com as Falhas",falI:"Antes de cada andar você escolhe uma de três Falhas do Sistema. Elas se acumulam até o fim da partida. São 18; aqui estão três.",
+ fal:[["Rara","Eco do Escudo","O que você bloqueia fere os inimigos próximos."],["Épica","Contrato Quebrado","Um servo extra em cada andar. Você perde 20% da vida máxima."],["Épica","Peso Morto","Sua armadura é somada como dano a cada golpe."]],
+ comT:"Você não sobe sozinho",comI:"A partir do andar 5, você pode levar um companheiro.",com:[["Curandeira","Minha luz vai aonde você for."],["Tanque","Eu cubro a porta. Você, em frente."],["Arqueiro","Minhas flechas, seu caminho."]],
+ masT:"O que você leva de cada partida",feats:["Ao cair, você mantém nível, equipamento e materiais","Itens de seis raridades, com gemas e forja até +10","Uma Fortaleza que você melhora entre partidas","Seis servos de sombra para desbloquear","Missões diárias, 25 conquistas e ranks de E a S","Dá para jogar sem conexão · Previsto em 5 idiomas"],
+ capT:"Capturas de tela",capI:"Imagens da versão em desenvolvimento.",caps:["Menu principal","Combate","Senhor do Limiar","Escolha sua classe","Mapa da Torre","A Fortaleza","Jardim de Espinhos"],
+ finT:"Acompanhe o desenvolvimento",finP:"Contamos as novidades nas redes e no Discord.",disc:"Entre no nosso Discord",policy:"Privacidade do Rank Abissal",follow:"Siga-nos",rights:"© 2026 · Todos os direitos reservados",home:"Início",legal:"Aviso legal",privacy:"Política de privacidade",menu:"Menu",prev:"Anterior",next:"Próxima",close:"Fechar"},
+fr:{name:"Rang Abyssal",genre:"RPG de donjons · Android",hook:"La Tour de l'Abîme a surgi d'une faille entre les mondes. Vous portez une rune du Système : vous pouvez la gravir, et briser ses règles.",dev:"En développement",heroAlt:"Quatre aventuriers devant un portail de lumière bleue",
+ clsT:"Choisissez votre style de combat",clsI:"Quatre classes, chacune avec sa compétence et un arbre de 15 améliorations.",tap:"Touchez pour attaquer",st:["Force","Agilité","Vitalité","Intelligence"],
+ cls:[["Gardien","Son bouclier frontal bloque les coups et conserve ce qu'il absorbe.","Contre-vague","Renvoie ce qui a été bloqué en une vague qui blesse et repousse."],["Chevalier Lourd","Beaucoup de vie et d'armure, mais lent. Plus d'armure, plus de dégâts.","Impact Colossal","Frappe de zone qui blesse et étourdit."],["Bretteur","Rapide. Dans son combo de trois coups, le troisième est bien plus fort.","Taille Éclair","Ruée invulnérable qui tranche tout sur son passage."],["Seigneur des Ombres","Attaque à distance et laisse ses serviteurs se battre pour lui.","Invoquer une Ombre","Invoque un serviteur. Au maximum, les soigne tous."]],
+ torT:"Gravissez la Tour",torI:"Les salles changent à chaque partie. Tous les cinq étages, un boss en deux phases vous attend : touchez son portrait pour voir la seconde.",pisos:"Étages",f1:"Phase 1",f2:"Phase 2",torM:"Après l'étage 20, un choix vous attend. L'une des réponses ouvre une Tour sans fin.",
+ zon:[["Ruines Brisées","La cité qui ferma sa porte au Seuil. La Sentinelle garde encore une porte qui n'existe plus.","Sentinelle Brisée","Nul ne passe."],["Jardin d'Épines","Un jardin royal qui veilla sur la faille par la magie, jusqu'à ce qu'elle le dévore.","Reine des Épines","Reste dans mon jardin."],["Forge Colossale","La forge qui fabriqua les armes contre le Seuil et ne put jamais s'éteindre.","Colosse de Fer","Rien ne sort de ma forge sans se briser."],["Vide du Seuil","Ici finit le monde et commence la faille. Quelqu'un vous attend au bout.","Seigneur du Seuil","J'étais là où tu es. Fais demi-tour."]],
+ falT:"Brisez les règles avec les Failles",falI:"Avant chaque étage, vous choisissez une Faille du Système parmi trois. Elles se cumulent jusqu'à la fin de la partie. Il y en a 18 ; en voici trois.",
+ fal:[["Rare","Écho du Bouclier","Ce que vous bloquez blesse les ennemis proches."],["Épique","Contrat Rompu","Un serviteur de plus à chaque étage. Vous perdez 20 % de vie maximale."],["Épique","Poids Mort","Votre armure s'ajoute aux dégâts de chaque coup."]],
+ comT:"Vous ne montez pas seul",comI:"Dès l'étage 5, un compagnon peut vous accompagner.",com:[["Guérisseuse","Ma lumière va où tu vas."],["Tank","Je tiens la porte. Toi, avance."],["Archer","Mes flèches, ton chemin."]],
+ masT:"Ce que vous gardez de chaque partie",feats:["En tombant, vous gardez niveau, équipement et matériaux","Du butin de six raretés, avec gemmes et forge jusqu'à +10","Une Forteresse à améliorer entre les parties","Six serviteurs d'ombre à débloquer","Missions quotidiennes, 25 succès et rangs de E à S","Jouable hors ligne · Prévu en 5 langues"],
+ capT:"Captures d'écran",capI:"Images de la version en développement.",caps:["Menu principal","Combat","Seigneur du Seuil","Choix de la classe","Carte de la Tour","La Forteresse","Jardin d'Épines"],
+ finT:"Suivez le développement",finP:"Nous partageons les avancées sur nos réseaux et sur Discord.",disc:"Rejoignez notre Discord",policy:"Confidentialité de Rang Abyssal",follow:"Suivez-nous",rights:"© 2026 · Tous droits réservés",home:"Accueil",legal:"Mentions légales",privacy:"Politique de confidentialité",menu:"Menu",prev:"Précédente",next:"Suivante",close:"Fermer"},
+ja:{name:"深淵ランク",genre:"ダンジョンRPG · Android",hook:"世界の狭間の裂け目に現れた「深淵の塔」。システムのルーンを宿すあなたは、塔を登り、その掟を破ることができる。",dev:"開発中",heroAlt:"青い光の門の前に立つ4人の冒険者",
+ clsT:"戦い方を選ぶ",clsI:"4つのクラスに、それぞれ固有スキルと15種の強化ツリー。",tap:"タップで攻撃",st:["筋力","敏捷","体力","知力"],
+ cls:[["ガーディアン","正面の盾で攻撃を防ぎ、受けた力を蓄える。","カウンターウェーブ","防いだ力を波として放ち、敵を傷つけ押し返す。"],["重騎士","体力と防具は抜群だが動きは遅い。防具が厚いほど攻撃力も上がる。","コロッサルインパクト","範囲攻撃で敵を傷つけ、気絶させる。"],["剣士","素早い3連撃。3発目は特に強力。","ライトニングスラッシュ","無敵の突進で、通り道の敵をすべて斬る。"],["影の主","遠くから攻撃し、しもべに戦わせる。","影の召喚","しもべを召喚する。上限なら全員を回復する。"]],
+ torT:"塔を登れ",torI:"部屋は毎回変わる。5階ごとに2段階のボスが待つ。肖像をタップすると第2段階が見られる。",pisos:"階層",f1:"第1段階",f2:"第2段階",torM:"20階の先で、ある選択が待っている。答えの一つは、終わりのない塔を開く。",
+ zon:[["砕けた遺跡","「境界」への門を閉ざした都。番人は、もう存在しない門を今も守っている。","砕けた番人","誰も通さぬ。"],["茨の庭園","魔法で裂け目を見守り、やがてその魔法に呑まれた王家の庭。","茨の女王","私の庭にいなさい。"],["巨神の鍛冶場","境界に抗う武器を鍛え、火を消せなくなった鍛冶場。","鉄の巨像","壊れずに我が鍛冶場を出るものはない。"],["境界の虚空","ここで世界が終わり、裂け目が始まる。その果てで誰かが待っている。","境界の主","私もかつて、そこに立っていた。引き返せ。"]],
+ falT:"「バグ」で掟を破れ",falI:"各階の前に、3つの「システムのバグ」から1つを選ぶ。効果は冒険が終わるまで重なる。全18種のうち3つを紹介。",
+ fal:[["レア","盾の残響","防いだダメージが近くの敵を傷つける。"],["エピック","破れた契約","各階でしもべが1体増える。最大体力が20%減る。"],["エピック","デッドウェイト","防具の値が攻撃のたびにダメージに加わる。"]],
+ comT:"一人では登らない",comI:"5階から、仲間を1人連れて行ける。",com:[["癒し手","私の光は、あなたと共に。"],["盾役","扉は俺が守る。先へ行け。"],["弓使い","俺の矢が、お前の道だ。"]],
+ masT:"冒険のたびに残るもの",feats:["倒れてもレベル、装備、素材はそのまま","6段階のレア度の戦利品、宝石、+10までの鍛造","冒険の合間に強化できる要塞","解放できる6体の影のしもべ","デイリーミッション、25の実績、EからSのランク","オフラインで遊べる · 5言語に対応予定"],
+ capT:"スクリーンショット",capI:"開発中のバージョンの画像です。",caps:["メインメニュー","戦闘","境界の主","クラス選択","塔の地図","要塞","茨の庭園"],
+ finT:"開発を追いかける",finP:"SNSとDiscordで進捗をお届けします。",disc:"Discordに参加",policy:"深淵ランク プライバシーポリシー",follow:"フォローする",rights:"© 2026 · All rights reserved",home:"ホーム",legal:"法的表示",privacy:"プライバシーポリシー",menu:"メニュー",prev:"前へ",next:"次へ",close:"閉じる"}
+};
+
+const CLS = [["guardian","#4cc9ff",[3,2,4,1]],["heavy","#c9d6e3",[4,1,5,0]],["swordsman","#7dffcf",[3,5,2,1]],["shadow","#c084fc",[1,2,2,5]]];
+const ZON = [["ruinas","centinela","1–5","#fb923c"],["espinas","reina","6–10","#4ade80"],["hierro","coloso","11–15","#fbbf24"],["umbral","umbral","16–20","#c084fc"]];
+const COM = [["lyra","Lyra","#22a06b"],["brant","Brant","#4b7bd6"],["kael","Kael","#7a9a3a"]];
+const FAL = [[4,"#7dd3fc"],[0,"#c084fc"],[5,"#c084fc"]];   // dibujo en fallos.webp y color de la rareza
+const CAPS = 0;   // número de capturas en img/rango/captura_0N.webp; con 0 se ven 7 huecos con «?»
+const PRONTO = {es: "Próximamente", en: "Coming soon", pt: "Em breve", fr: "Bientôt", ja: "近日公開"};
+
+const $ = id => document.getElementById(id);
+let lang = "es", cls = 2, foto = 0;
+$("pick").innerHTML = CLS.map((c, i) => `<button data-k="${i}" style="--c:${c[1]}"></button>`).join("");
+$("capI").hidden = !CAPS;
+$("track").innerHTML = !CAPS ? `<figure><div class="vacia px" aria-hidden="true">?</div><figcaption></figcaption></figure>`.repeat(7) : Array.from({length: CAPS}, (_, i) => `<figure><button data-k="${i}"><img src="img/rango/captura_0${i + 1}.webp" width="720" height="1280" loading="lazy" alt=""></button><figcaption></figcaption></figure>`).join("");
+
+function clase(){
+  const t = T[lang], c = CLS[cls], x = t.cls[cls];
+  $("cls").style.setProperty("--c", c[1]);
+  $("spr").style.backgroundImage = `url(img/rango/clase_${c[0]}.webp)`;
+  $("info").innerHTML = `<h3>${x[0]}</h3><p>${x[1]}</p><div class="bars">${c[2].map((v, i) => `<span>${t.st[i]}</span><div><b style="width:${v * 20}%"></b></div><span>${v}</span>`).join("")}</div>
+    <div class="abi"><i style="background-position-x:${cls * 100 / 3}%"></i><div><b>${x[2]}</b><p>${x[3]}</p></div></div>`;
+  document.querySelectorAll("#pick button").forEach((b, i) => { b.textContent = t.cls[i][0]; b.setAttribute("aria-pressed", i === cls); });
+}
+let golpe = 0;
+function ataque(){ clearTimeout(golpe); $("stage").classList.add("hit"); golpe = setTimeout(() => $("stage").classList.remove("hit"), 840); }
+
+function setLang(l){
+  lang = l; const t = T[l];
+  document.documentElement.lang = l;
+  document.title = t.name + " · NexoPlay Studio";
+  document.querySelectorAll("[data-i]").forEach(e => { e.textContent = t[e.dataset.i]; });
+  document.querySelectorAll("[data-alt]").forEach(e => { e.alt = t[e.dataset.alt]; });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  $("mbtn").setAttribute("aria-label", t.menu); $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next);
+  $("lbP").setAttribute("aria-label", t.prev); $("lbN").setAttribute("aria-label", t.next); $("lbX").textContent = t.close;
+  clase();
+  $("zonas").innerHTML = ZON.map((z, i) => { const x = t.zon[i]; return `<article class="zona" style="--z:${z[3]};--ar:${z[1] === "reina" ? "300/176" : "240/176"}">
+    <img class="esc" src="img/rango/zona_${z[0]}.webp" width="1000" height="562" loading="lazy" alt=""><div class="jefe" style="background-image:url(img/rango/jefe_${z[1]}.webp)"></div>
+    <div class="t"><p class="pisos px">${t.pisos} ${z[2]}</p><h3>${x[0]}</h3><p>${x[1]}</p>
+    <button class="cara"><i style="background-image:url(img/rango/cara_${z[1]}.webp)"></i><span><b>${x[2]}</b><q>${x[3]}</q><small>${t.f1}</small></span></button></div></article>`; }).join("");
+  $("fal").innerHTML = FAL.map((f, i) => `<article style="--c:${f[1]}"><i style="background-position-x:${f[0] * 20}%"></i><small>${t.fal[i][0]}</small><h3>${t.fal[i][1]}</h3><p>${t.fal[i][2]}</p></article>`).join("");
+  $("comp").innerHTML = COM.map((c, i) => `<article style="--c:${c[2]}"><img src="img/rango/cara_${c[0]}.webp" width="128" height="128" loading="lazy" alt=""><div><h3>${c[1]}</h3><small>${t.com[i][0]}</small><q>${t.com[i][1]}</q></div></article>`).join("");
+  $("feats").innerHTML = t.feats.map(f => `<li>${f}</li>`).join("");
+  document.querySelectorAll("#track figure").forEach((f, i) => { const c = f.querySelector("figcaption"); if (!CAPS) { c.textContent = PRONTO[l]; return; } f.querySelector("img").alt = c.textContent = t.caps[i]; });
+  try { localStorage.setItem("lang", l); } catch(e){}
+}
+function pickLang(){
+  const q = new URLSearchParams(location.search).get("lang"); if (q && T[q]) return q;
+  try { const s = localStorage.getItem("lang"); if (s && T[s]) return s; } catch(e){}
+  const n = (navigator.language || "en").slice(0, 2).toLowerCase(); return T[n] ? n : "en";
+}
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+$("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cls = +b.dataset.k; clase(); ataque(); } });
+$("stage").addEventListener("click", ataque);
+// Tocar el retrato de un jefe enseña su segunda fase
+$("zonas").addEventListener("click", e => { const b = e.target.closest(".cara"); if (b) b.querySelector("small").textContent = b.classList.toggle("f2") ? T[lang].f2 : T[lang].f1; });
+
+// Capturas
+const paso = d => $("track").scrollBy({left: d * ($("track").firstElementChild.offsetWidth + 14), behavior: "smooth"});
+$("prev").addEventListener("click", () => paso(-1)); $("next").addEventListener("click", () => paso(1));
+function ver(k){ foto = (k + CAPS) % CAPS; $("lbImg").src = `img/rango/captura_0${foto + 1}.webp`; $("lbImg").alt = T[lang].caps[foto]; }
+$("track").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ver(+b.dataset.k); $("lb").showModal(); } });
+$("lbP").addEventListener("click", () => ver(foto - 1)); $("lbN").addEventListener("click", () => ver(foto + 1));
+$("lbX").addEventListener("click", () => $("lb").close());
+$("lb").addEventListener("click", e => { if (e.target === $("lb")) $("lb").close(); });
+$("lb").addEventListener("keydown", e => { if (e.key === "ArrowLeft") ver(foto - 1); if (e.key === "ArrowRight") ver(foto + 1); });
+
+// Menú
+const abrir = o => { $("menu").hidden = !o; $("mbtn").setAttribute("aria-expanded", o); };
+$("mbtn").addEventListener("click", e => { e.stopPropagation(); abrir($("menu").hidden); });
+document.addEventListener("click", e => { if (!e.target.closest("#menu")) abrir(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") abrir(false); });
+
+setLang(pickLang());
+}
+</script>
+</body>
+</html>

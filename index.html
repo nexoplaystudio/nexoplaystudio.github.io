@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NexoPlay Studio</title>
-<meta name="description" content="NexoPlay Studio: independent mobile games. Blackout, a neon logic puzzle.">
+<meta name="claude:search" content="Home page of NexoPlay Studio, an independent mobile game studio. Visitors switch between Blackout, a neon logic puzzle, and Rango Abisal (Abyssal Rank), a dungeon RPG in development, view screenshots and find support, legal and privacy pages in five languages. Dark layout with amber accents.">
+<meta name="description" content="NexoPlay Studio: independent mobile games. Blackout, a neon logic puzzle, and Abyssal Rank, a dungeon RPG in development.">
 <meta property="og:title" content="NexoPlay Studio">
 <meta property="og:description" content="Independent mobile games. Blackout, a neon logic puzzle.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexoplaystudio.com/">
-<meta property="og:image" content="https://nexoplaystudio.com/compartir.jpg">
+<meta property="og:image" content="https://nexoplaystudio.com/img/estudio/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,7 +123,7 @@
     @media (min-width:640px){.hero p{font-size:16px}}
   </style>
   <section class="hero" aria-label="NexoPlay Studio">
-    <img class="banner" src="banner.webp" srcset="banner_800.webp 800w, banner.webp 1600w" sizes="(max-width:768px) 100vw, 720px" width="1600" height="677" alt="NexoPlay Studio">
+    <img class="banner" src="img/estudio/banner.webp" srcset="img/estudio/banner_800.webp 800w, img/estudio/banner.webp 1600w" sizes="(max-width:768px) 100vw, 720px" width="1600" height="677" alt="NexoPlay Studio">
     <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">NexoPlay Studio</h1>
     <p data-i="tagline"></p>
   </section>
@@ -140,10 +141,8 @@
     .hook{margin:20px 0 0;font-weight:600;font-size:15px}
     .desc{margin:12px 0 0;color:var(--soft);font-size:15px}
     @media (min-width:640px){.hook,.desc{font-size:16px}}
-    .feats{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:14px;color:var(--soft)}
-    .feats li{display:flex;gap:10px;align-items:flex-start}
-    .feats li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--amber)}
-    .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+    .cta{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
+    .cta>*{justify-content:center;align-items:center;text-align:center;min-height:48px;padding:6px 12px!important;line-height:1.25;text-wrap:balance}
     .soon{display:inline-flex;padding:10px 20px;border-radius:999px;border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.06);color:var(--amber);font-size:14px;font-weight:600}
     .play{display:inline-flex;padding:11px 22px;border-radius:999px;background:var(--amber);color:#0b0f17;font-size:14px;font-weight:700;text-decoration:none}
     .guidebtn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.07);color:var(--cyan);font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
@@ -154,23 +153,17 @@
     .gtab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:var(--surface);color:var(--soft);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
     .gtab:hover{color:#fff}
     .gtab[aria-selected="true"]{border-color:rgba(245,184,46,.55);color:var(--amber);background:rgba(245,184,46,.07)}
-    .gtab img,.gtab .q{width:26px;height:26px;border-radius:7px;flex:none}
-    .gtab .q{display:grid;place-items:center;background:#0e131d;border:1px solid rgba(245,184,46,.35);color:var(--amber);font-weight:800;font-size:14px}
-    .game.next .icon{display:grid;place-items:center}
-    .game.next .icon svg{width:100%;height:100%}
-    .game.next .icon .glow{animation:qglow 2.8s ease-in-out infinite}
-    @keyframes qglow{0%,100%{opacity:.55}50%{opacity:1}}
-    @media (prefers-reduced-motion:reduce){.game.next .icon .glow{animation:none}}
+    .gtab img{width:26px;height:26px;border-radius:7px;flex:none}
   </style>
   <section aria-labelledby="h-game">
     <h2 id="h-game" data-i="ourGame"></h2>
     <div class="gtabs" role="tablist" aria-labelledby="h-game">
-      <button class="gtab" role="tab" id="tab-blackout" aria-controls="g-blackout" aria-selected="true"><img src="icono.webp" alt=""><span data-i="gameName"></span></button>
-      <button class="gtab" role="tab" id="tab-next" aria-controls="g-next" aria-selected="false"><span class="q">?</span><span data-i="nextTab"></span></button>
+      <button class="gtab" role="tab" id="tab-blackout" aria-controls="g-blackout" aria-selected="true"><img src="img/blackout/icono.webp" alt=""><span data-i="gameName"></span></button>
+      <button class="gtab" role="tab" id="tab-next" aria-controls="g-next" aria-selected="false"><img src="img/rango/icono.webp" alt=""><span data-i="nextName"></span></button>
     </div>
     <div class="card game" id="g-blackout" role="tabpanel" aria-labelledby="tab-blackout">
       <div class="gtop">
-        <div class="icon"><img src="icono.webp" alt=""></div>
+        <div class="icon"><img src="img/blackout/icono.webp" alt=""></div>
         <div>
           <h3 data-i="gameName"></h3>
           <p class="genre" data-i="genre"></p>
@@ -178,7 +171,6 @@
       </div>
       <p class="hook" data-i="short"></p>
       <p class="desc" data-i="long"></p>
-      <ul class="feats" data-list="features"></ul>
       <div class="cta">
         <!-- Cuando el juego esté publicado, pega su enlace en PLAY_URL (en el script) y este botón aparecerá solo. -->
         <a class="play" id="playBtn" hidden target="_blank" rel="noopener" data-i="getPlay"></a>
@@ -187,18 +179,10 @@
         <a class="guidebtn" href="blackout.html" data-i="guide"></a>
       </div>
     </div>
-    <!-- Próximo juego: en misterio hasta que Blackout esté publicado en todo el mundo -->
+    <!-- Rango Abisal: en desarrollo. Su página es rango-abisal.html -->
     <div class="card game next" id="g-next" role="tabpanel" aria-labelledby="tab-next" hidden>
       <div class="gtop">
-        <div class="icon" aria-hidden="true">
-          <svg viewBox="0 0 80 80">
-            <defs><radialGradient id="qg" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#f5b82e" stop-opacity=".45"/><stop offset="1" stop-color="#f5b82e" stop-opacity="0"/></radialGradient></defs>
-            <path d="M8 22h10l6 6M72 22H62l-6 6M8 58h10l6-6M72 58H62l-6-6" fill="none" stroke="#2a3a55" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="8" cy="22" r="2.2" fill="#38bdf8"/><circle cx="72" cy="58" r="2.2" fill="#38bdf8"/><circle cx="72" cy="22" r="2.2" fill="#f5b82e"/><circle cx="8" cy="58" r="2.2" fill="#f5b82e"/>
-            <circle class="glow" cx="40" cy="38" r="26" fill="url(#qg)"/>
-            <text x="40" y="51" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="40" font-weight="800" fill="#f5b82e">?</text>
-          </svg>
-        </div>
+        <div class="icon"><img src="img/rango/icono.webp" alt=""></div>
         <div>
           <h3 data-i="nextName"></h3>
           <p class="genre" data-i="nextGenre"></p>
@@ -206,7 +190,7 @@
       </div>
       <p class="hook" data-i="nextHook"></p>
       <p class="desc" data-i="nextDesc"></p>
-      <div class="cta"><span class="soon" data-i="nextSoon"></span></div>
+      <div class="cta"><span class="soon" data-i="nextSoon"></span><a class="guidebtn" href="rango-abisal.html" data-i="nextPage"></a></div>
     </div>
   </section>
 
@@ -226,15 +210,13 @@
     .dots{display:flex;justify-content:center;gap:6px;padding-top:2px}
     .dots i{width:6px;height:6px;border-radius:999px;background:#334155;transition:width .2s,background .2s}
     .dots i.on{width:20px;background:var(--amber)}
-    /* Capturas del próximo juego: cajas vacías con "?" */
+    /* Hueco para una captura que aún no existe */
+    .shot.vacia{cursor:default}
+    .shot.vacia b{display:grid;place-items:center;width:100%;aspect-ratio:9/16;border-radius:12px;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.2),transparent 58%),#0c111a;color:#7dd3fc;font-size:72px;font-weight:800;line-height:1}
+    /* Cada juego muestra sus propias capturas */
     .track.next .shot.real,.track:not(.next) .shot.ph{display:none}
-    .shot.ph{cursor:default}
-    .phbox{display:grid;place-items:center;width:100%;aspect-ratio:9/16;border-radius:12px;border:1px dashed rgba(245,184,46,.35);
-      background:radial-gradient(circle at 50% 45%,rgba(245,184,46,.12),transparent 60%),#0c111a}
-    .phbox b{font-size:64px;font-weight:800;color:var(--amber);text-shadow:0 0 22px rgba(245,184,46,.55);animation:qglow 2.8s ease-in-out infinite}
-    @media (prefers-reduced-motion:reduce){.phbox b{animation:none}}
   </style>
-  <section aria-labelledby="h-shots">
+  <section id="capturas" aria-labelledby="h-shots">
     <div class="shead">
       <h2 id="h-shots" data-i="screens"></h2>
       <div class="arrows">
@@ -404,53 +386,53 @@ const T = {
   en:{tagline:"Independent mobile games, made with care.",ourGame:"Our games",gameName:"Blackout",genre:"Logic puzzle · Android",
     short:"Each tap flips several lights. Plan your moves and turn them all off!",
     long:"A neon logic puzzle that is easy to learn and hard to master. The fewer taps you need, the more stars you earn.",
-    features:["200 levels in 8 worlds, from relaxing to brain-bending","A new daily level every day","Time attack mode","Weekly rankings with podiums and medals","Seasonal events with exclusive rewards","5 languages · no account needed"],
     soon:"Coming soon to Google Play",getPlay:"Get it on Google Play",testersLink:"Thanks to our testers",screens:"Screenshots",
     caps:["Main menu","Gameplay","Levels","Christmas event","Rankings","Profile","Rewards"],
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
     privacy:"Privacy policy",privacyTxt:"What data the game uses and why.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
     contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",discord:"Join our Discord",prev:"Previous",next:"Next",sound:"Sound",
-    rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",guide:"📖 Guide and events",home:"Home",on:"On",off:"Off",menu:"Menu",nextTab:"Coming soon",nextName:"New project",nextGenre:"Secret · In development",nextHook:"We're working on something new.",nextDesc:"Our next game is on the way. We'll reveal it soon, stay tuned.",nextSoon:"Coming soon"},
+    rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",guide:"📖 Guide and events",home:"Home",on:"On",off:"Off",menu:"Menu",nextName:"Abyssal Rank",nextGenre:"Dungeon RPG · Android",nextHook:"Climb the Tower and break its rules with System Glitches.",nextDesc:"Four classes, rooms that change every run and a two-phase boss every five floors. When you fall, you keep your level and gear.",nextSoon:"In development",nextPage:"See the game page",
+    nextCaps:["Main menu", "Combat", "Lord of the Threshold", "Choose your class", "Tower map", "The Fortress", "Garden of Thorns"]},
   es:{tagline:"Juegos independientes para móvil, hechos con cariño.",ourGame:"Nuestros juegos",gameName:"Apagón",genre:"Puzle de lógica · Android",
     short:"Cada toque cambia varias luces. ¡Planea tus jugadas y apágalas todas!",
     long:"Un puzle de lógica de estética neón, fácil de aprender y difícil de dominar. Cuantos menos toques necesites, más estrellas consigues.",
-    features:["200 niveles en 8 mundos, de relajantes a desafiantes","Un nivel diario nuevo cada día","Modo contrarreloj","Rankings semanales con podios y medallas","Eventos de temporada con recompensas exclusivas","5 idiomas · sin necesidad de cuenta"],
     soon:"Próximamente en Google Play",getPlay:"Disponible en Google Play",testersLink:"Gracias a los testers",screens:"Capturas",
     caps:["Menú principal","Partida","Niveles","Evento de Navidad","Rankings","Perfil","Recompensas"],
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
     privacy:"Política de privacidad",privacyTxt:"Qué datos usa el juego y para qué.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
     contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",discord:"Únete a nuestro Discord",prev:"Anterior",next:"Siguiente",sound:"Sonido",
-    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",guide:"📖 Guía y eventos",on:"Sí",off:"No",menu:"Menú",nextTab:"Próximamente",nextName:"Nuevo proyecto",nextGenre:"Secreto · En desarrollo",nextHook:"Estamos trabajando en algo nuevo.",nextDesc:"Nuestro próximo juego ya está en camino. Muy pronto lo revelaremos.",nextSoon:"Próximamente"},
+    rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",guide:"📖 Guía y eventos",on:"Sí",off:"No",menu:"Menú",nextName:"Rango Abisal",nextGenre:"RPG de mazmorras · Android",nextHook:"Sube la Torre y rompe sus reglas con los Fallos del Sistema.",nextDesc:"Cuatro clases, salas que cambian en cada partida y un jefe con dos fases cada cinco pisos. Al caer conservas tu nivel y tu equipo.",nextSoon:"En desarrollo",nextPage:"Ver la página del juego",
+    nextCaps:["Menú principal", "Combate", "Señor del Umbral", "Elige tu clase", "Mapa de la Torre", "La Fortaleza", "Jardín de Espinas"]},
   pt:{tagline:"Jogos independentes para celular, feitos com carinho.",ourGame:"Nossos jogos",gameName:"Apagão",genre:"Puzzle de lógica · Android",
     short:"Cada toque muda várias luzes. Planeje suas jogadas e apague todas!",
     long:"Um puzzle de lógica com visual neon, fácil de aprender e difícil de dominar. Quanto menos toques você usar, mais estrelas ganha.",
-    features:["200 níveis em 8 mundos, do relaxante ao desafiador","Um nível diário novo todo dia","Modo Contra o Relógio","Rankings semanais com pódios e medalhas","Eventos de temporada com recompensas exclusivas","5 idiomas · sem precisar de conta"],
     soon:"Em breve no Google Play",getPlay:"Disponível no Google Play",testersLink:"Obrigado aos testers",screens:"Capturas de tela",
     caps:["Menu principal","Partida","Níveis","Evento de Natal","Rankings","Perfil","Recompensas"],
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
     privacy:"Política de privacidade",privacyTxt:"Quais dados o jogo usa e por quê.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
     contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",discord:"Entre no nosso Discord",prev:"Anterior",next:"Próxima",sound:"Som",
-    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",guide:"📖 Guia e eventos",on:"Sim",off:"Não",menu:"Menu",nextTab:"Em breve",nextName:"Novo projeto",nextGenre:"Segredo · Em desenvolvimento",nextHook:"Estamos trabalhando em algo novo.",nextDesc:"Nosso próximo jogo está a caminho. Em breve vamos revelá-lo.",nextSoon:"Em breve"},
+    rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",guide:"📖 Guia e eventos",on:"Sim",off:"Não",menu:"Menu",nextName:"Rank Abissal",nextGenre:"RPG de masmorras · Android",nextHook:"Suba a Torre e quebre suas regras com as Falhas do Sistema.",nextDesc:"Quatro classes, salas que mudam a cada partida e um chefe com duas fases a cada cinco andares. Ao cair, você mantém seu nível e equipamento.",nextSoon:"Em desenvolvimento",nextPage:"Ver a página do jogo",
+    nextCaps:["Menu principal", "Combate", "Senhor do Limiar", "Escolha sua classe", "Mapa da Torre", "A Fortaleza", "Jardim de Espinhos"]},
   fr:{tagline:"Des jeux mobiles indépendants, faits avec soin.",ourGame:"Nos jeux",gameName:"Coupure",genre:"Puzzle de logique · Android",
     short:"Chaque tap change plusieurs lumières. Planifiez et éteignez-les toutes !",
     long:"Un puzzle de logique au style néon, facile à prendre en main et difficile à maîtriser. Moins vous jouez de coups, plus vous gagnez d'étoiles.",
-    features:["200 niveaux dans 8 mondes, des plus détendus aux plus exigeants","Un nouveau niveau du jour chaque jour","Mode contre-la-montre","Classements hebdomadaires avec podiums et médailles","Événements de saison avec récompenses exclusives","5 langues · sans compte"],
     soon:"Bientôt sur Google Play",getPlay:"Disponible sur Google Play",testersLink:"Merci à nos testeurs",screens:"Captures d'écran",
     caps:["Menu principal","Partie","Niveaux","Événement de Noël","Classements","Profil","Récompenses"],
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
     privacy:"Politique de confidentialité",privacyTxt:"Quelles données le jeu utilise et pourquoi.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
     contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",discord:"Rejoignez notre Discord",prev:"Précédente",next:"Suivante",sound:"Son",
-    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",guide:"📖 Guide et événements",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextTab:"Bientôt",nextName:"Nouveau projet",nextGenre:"Secret · En développement",nextHook:"Nous préparons quelque chose de nouveau.",nextDesc:"Notre prochain jeu arrive. Nous le dévoilerons très bientôt.",nextSoon:"Bientôt disponible"},
+    rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",guide:"📖 Guide et événements",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextName:"Rang Abyssal",nextGenre:"RPG de donjons · Android",nextHook:"Gravissez la Tour et brisez ses règles avec les Failles du Système.",nextDesc:"Quatre classes, des salles qui changent à chaque partie et un boss en deux phases tous les cinq étages. En tombant, vous gardez niveau et équipement.",nextSoon:"En développement",nextPage:"Voir la page du jeu",
+    nextCaps:["Menu principal", "Combat", "Seigneur du Seuil", "Choix de la classe", "Carte de la Tour", "La Forteresse", "Jardin d'Épines"]},
   ja:{tagline:"心を込めて作るインディーモバイルゲーム。",ourGame:"ゲーム紹介",gameName:"停電",genre:"ロジックパズル · Android",
     short:"タップで複数のライトが切り替わる。順番を考えて全部消そう!",
     long:"ネオン調のロジックパズル。ルールは簡単、極めるのは奥深い。少ないタップでクリアするほど多くの星を獲得できます。",
-    features:["8ワールド・全200レベル、リラックスから歯ごたえのあるものまで","毎日新しいデイリーレベル","タイムアタックモード","表彰台とメダルのある週間ランキング","限定報酬のシーズンイベント","5言語対応 · アカウント登録不要"],
     soon:"Google Play で近日公開",getPlay:"Google Play で手に入れよう",testersLink:"テスターの皆さんに感謝",screens:"スクリーンショット",
     caps:["メインメニュー","プレイ画面","レベル","クリスマスイベント","ランキング","プロフィール","報酬"],
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
     privacy:"プライバシーポリシー",privacyTxt:"ゲームが使用するデータとその目的。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
     contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",discord:"Discordに参加",prev:"前へ",next:"次へ",sound:"サウンド",
-    rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",guide:"📖 ガイドとイベント",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextTab:"近日公開",nextName:"新プロジェクト",nextGenre:"シークレット · 開発中",nextHook:"新しいゲームを開発中です。",nextDesc:"次回作を準備中です。近日公開予定、お楽しみに。",nextSoon:"近日公開"}
+    rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",guide:"📖 ガイドとイベント",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextName:"深淵ランク",nextGenre:"ダンジョンRPG · Android",nextHook:"塔を登り、「システムのバグ」でその掟を破れ。",nextDesc:"4つのクラス、毎回変わる部屋、5階ごとに待つ2段階のボス。倒れてもレベルと装備はそのまま。",nextSoon:"開発中",nextPage:"ゲームページを見る",
+    nextCaps:["メインメニュー", "戦闘", "境界の主", "クラス選択", "塔の地図", "要塞", "茨の庭園"]}
 };
 
 let lang = "en";
@@ -473,12 +455,19 @@ for (let i = 1; i <= 7; i++) {
   b.innerHTML = '<img loading="lazy" width="360" height="640" alt=""><span></span>';
   track.appendChild(b);
 }
-// Capturas del próximo juego: 4 cajas en misterio (se cambian por las reales cuando se revele)
-for (let i = 0; i < 4; i++) {
+// Capturas de Rango Abisal: con 0 se ven 7 huecos con «?» hasta tener las definitivas (irán en img/rango/captura_01.webp …)
+const RANGO_CAPS = 0;
+const PRONTO = {es: "Próximamente", en: "Coming soon", pt: "Em breve", fr: "Bientôt", ja: "近日公開"};
+if (!RANGO_CAPS) for (let i = 0; i < 7; i++) {
   const d = document.createElement("div");
-  d.className = "card shot ph"; d.setAttribute("aria-hidden", "true");
-  d.innerHTML = '<div class="phbox"><b>?</b></div><span data-i="nextSoon"></span>';
+  d.className = "card shot ph vacia"; d.innerHTML = '<b aria-hidden="true">?</b><span></span>';
   track.appendChild(d);
+}
+for (let i = 0; i < RANGO_CAPS; i++) {
+  const b = document.createElement("button");
+  b.className = "card shot ph"; b.dataset.k = i;
+  b.innerHTML = '<img loading="lazy" width="360" height="640" alt="" src="img/rango/captura_0' + (i + 1) + '.webp"><span></span>';
+  track.appendChild(b);
 }
 function buildDots(){
   dots.innerHTML = "";
@@ -499,12 +488,15 @@ function setLang(l){
   lang = l; const t = T[l];
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
-  const ul = document.querySelector("[data-list]"); ul.innerHTML = "";
-  t.features.forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   track.querySelectorAll(".shot.real").forEach(b => {
     const img = b.querySelector("img"), cap = t.caps[b.dataset.k];
-    img.src = l + "_" + b.dataset.n + ".webp"; img.alt = cap; b.querySelector("span").textContent = cap;
+    img.src = "img/blackout/" + l + "_" + b.dataset.n + ".webp"; img.alt = cap; b.querySelector("span").textContent = cap;
+  });
+  track.querySelectorAll(".vacia span").forEach(e => { e.textContent = PRONTO[l]; });
+  track.querySelectorAll(".shot.ph:not(.vacia)").forEach(b => {
+    const cap = t.nextCaps[b.dataset.k];
+    b.querySelector("img").alt = cap; b.querySelector("span").textContent = cap;
   });
   $("prev").setAttribute("aria-label", t.prev); $("next").setAttribute("aria-label", t.next);
   $("mbtn").setAttribute("aria-label", t.menu);
@@ -661,21 +653,23 @@ document.addEventListener("keydown", e => {
 });
 
 // Visor de capturas
-let lbK = 0;
-const LBN = 7;
+let lbK = 0, lbNext = false;   // lbNext: se está viendo una captura de Rango Abisal
+
+const lbSrc = k => lbNext ? "img/rango/captura_0" + (k + 1) + ".webp" : "img/blackout/" + lang + "_" + String(k + 1).padStart(2, "0") + ".webp";
 function lbShow(k){
+  const LBN = lbNext ? RANGO_CAPS : 7;
   lbK = (k + LBN) % LBN;
-  const n = String(lbK + 1).padStart(2, "0");
-  $("lbImg").src = lang + "_" + n + ".webp";
-  $("lbImg").alt = $("lbCap").textContent = T[lang].caps[lbK];
+  $("lbImg").src = lbSrc(lbK);
+  $("lbImg").alt = $("lbCap").textContent = (lbNext ? T[lang].nextCaps : T[lang].caps)[lbK];
   $("lbCount").textContent = (lbK + 1) + " / " + LBN;
   $("lbPrev").setAttribute("aria-label", T[lang].prev); $("lbNext").setAttribute("aria-label", T[lang].next);
   // Precarga la siguiente y la anterior para que el cambio sea inmediato
-  [1, -1].forEach(d => { const im = new Image(); im.src = lang + "_" + String((lbK + d + LBN) % LBN + 1).padStart(2, "0") + ".webp"; });
+  [1, -1].forEach(d => { const im = new Image(); im.src = lbSrc((lbK + d + LBN) % LBN); });
 }
 function lbGo(d){ lbShow(lbK + d); }
 track.addEventListener("click", e => {
-  const b = e.target.closest(".shot.real"); if (!b) return;
+  const b = e.target.closest(".shot:not(.vacia)"); if (!b) return;
+  lbNext = b.classList.contains("ph");
   lbShow(+b.dataset.k);
   $("lb").hidden = false;
 });
@@ -701,7 +695,7 @@ $("copy").addEventListener("click", () => {
   if (navigator.clipboard) navigator.clipboard.writeText(mail).then(done, legacy); else legacy();
 });
 
-// Pestañas de juegos: Blackout / próximo juego
+// Pestañas de juegos: Blackout / Rango Abisal
 document.querySelectorAll(".gtab").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".gtab").forEach(x => {
     const on = x === b; x.setAttribute("aria-selected", on);
