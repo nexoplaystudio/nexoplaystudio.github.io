@@ -78,15 +78,29 @@
   .bg i{position:absolute;width:12px;height:12px;border-radius:3px;background:var(--amber);opacity:0;box-shadow:0 0 14px 3px rgba(245,184,46,.55);animation:blink 7s infinite}
   .bg i.c{background:var(--cyan);box-shadow:0 0 14px 3px rgba(56,189,248,.5)}
   @keyframes blink{0%,100%{opacity:0}8%,30%{opacity:.6}38%{opacity:0}}
+  /* Cada juego tiene su fondo: las luces son de Blackout; el portal y las chispas, de Rango Abisal */
+  .bg{transition:opacity .8s,visibility .8s}
+  body:not(.rango) .bg.abismo,body.rango .bg:not(.abismo){opacity:0;visibility:hidden}
+  .bg.abismo{background:radial-gradient(560px 460px at 50% 46%,rgba(56,189,248,.13),transparent 70%),radial-gradient(620px 520px at 0% 12%,rgba(147,51,234,.2),transparent 70%),radial-gradient(620px 560px at 100% 82%,rgba(126,58,222,.22),transparent 70%)}
+  .bg.abismo::before{content:none}
+  .bg.abismo svg{position:absolute;left:50%;top:50%;width:max(118vw,780px);max-width:1240px;aspect-ratio:1;transform:translate(-50%,-50%);fill:none;stroke:#67c7f5;opacity:.24}
+  .bg.abismo g{transform-origin:200px 200px;animation:gira 140s linear infinite}
+  .bg.abismo g+g{animation-duration:100s;animation-direction:reverse}
+  .bg.abismo i{top:100%;width:6px;height:6px;border-radius:0;background:#7dd3fc;box-shadow:0 0 12px 2px rgba(56,189,248,.55);animation:sube 14s linear infinite}
+  .bg.abismo i.v{width:9px;height:9px;background:#a78bfa;box-shadow:0 0 14px 2px rgba(147,51,234,.6)}
+  body:not(.rango) .bg.abismo *,body.rango .bg:not(.abismo) i{animation-play-state:paused}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  @keyframes sube{0%{transform:translate(0,0);opacity:0}12%{opacity:.75}70%{opacity:.5}100%{transform:translate(18px,-104vh);opacity:0}}
   .hero .banner{animation:glow 5s ease-in-out infinite}
   @keyframes glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}
   .soon{animation:pulse 2.6s ease-in-out infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,184,46,0)}50%{box-shadow:0 0 18px 0 rgba(245,184,46,.25)}}
-  @media (prefers-reduced-motion:reduce){.bg i,.hero .banner,.soon{animation:none}.bg i{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.bg i,.hero .banner,.soon{animation:none}.bg i{opacity:.25}.bg.abismo g,.bg.abismo i{animation:none}.bg.abismo i{top:var(--y)}}
 </style>
 </head>
 <body>
 <div class="bg" id="bg" aria-hidden="true"></div>
+<div class="bg abismo" id="bgRango" aria-hidden="true"></div>
 
 <header>
   <div class="wrap bar">
@@ -447,6 +461,18 @@ const track = $("track"), dots = $("dots");
   $("bg").appendChild(d);
 });
 
+// Fondo de Rango Abisal: círculo de runas del portal y chispas que suben desde el abismo
+const runas = (n, rad, d) => Array.from({length: n}, (_, i) => '<path transform="rotate(' + i * 360 / n + ' 200 200) translate(200 ' + (200 - rad) + ')" d="' + d[i % d.length] + '"/>').join("");
+$("bgRango").innerHTML = '<svg viewBox="0 0 400 400" stroke-width=".7"><g><circle cx="200" cy="200" r="194"/><circle cx="200" cy="200" r="166"/>' +
+  runas(20, 180, ["M-4-6v12M-4-6l8 6-8 6", "M0-7v14M-5-2l5-5 5 5", "M-4-6h8v12h-8z", "M-5 6L0-6l5 12M-3 1h6", "M-4-6l8 12M4-6l-8 12"]) +
+  '</g><g><circle cx="200" cy="200" r="150" stroke-dasharray="26 9"/><circle cx="200" cy="200" r="142"/>' + runas(12, 132, ["M0-4l4 4-4 4-4-4z", "M0-4v8"]) + '</g></svg>';
+[4,11,19,27,36,45,53,62,70,78,86,93,97,8].forEach((x, i) => {
+  const d = document.createElement("i"); if (i % 3 === 1) d.className = "v";
+  d.style.left = x + "%"; d.style.setProperty("--y", (i * 37 % 92 + 4) + "%");
+  d.style.animationDuration = (11 + i * 5 % 9) + "s"; d.style.animationDelay = -(i * 3.7 % 17) + "s";
+  $("bgRango").appendChild(d);
+});
+
 // Capturas: 7 por idioma (en_01.webp … ja_07.webp)
 for (let i = 1; i <= 7; i++) {
   const n = String(i).padStart(2, "0");
@@ -703,6 +729,7 @@ document.querySelectorAll(".gtab").forEach(b => b.addEventListener("click", () =
   });
   // Cada juego muestra sus propias capturas
   track.classList.toggle("next", b.id === "tab-next");
+  document.body.classList.toggle("rango", b.id === "tab-next");   // y su propio fondo
   track.scrollLeft = 0; buildDots(); paintDots();
 }));
 
