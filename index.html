@@ -168,12 +168,21 @@
     .gtab:hover{color:#fff}
     .gtab[aria-selected="true"]{border-color:rgba(245,184,46,.55);color:var(--amber);background:rgba(245,184,46,.07)}
     .gtab img{width:26px;height:26px;border-radius:7px;flex:none}
+    /* Hueco gris para un juego que aún no se anuncia */
+    .gtab.hueco{cursor:default;border-style:dashed;border-color:rgba(148,163,184,.3);background:rgba(148,163,184,.07);color:var(--muted)}
+    .gtab.hueco b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#3a4454;color:#cbd5e1;font-size:16px;font-weight:700;line-height:1}
+    /* En el móvil, los juegos van en dos columnas para que se vean todos sin deslizar */
+    @media (max-width:639px){.gtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <section aria-labelledby="h-game">
     <h2 id="h-game" data-i="ourGame"></h2>
     <div class="gtabs" role="tablist" aria-labelledby="h-game">
       <button class="gtab" role="tab" id="tab-blackout" aria-controls="g-blackout" aria-selected="true"><img src="img/blackout/icono.webp" alt=""><span data-i="gameName"></span></button>
       <button class="gtab" role="tab" id="tab-next" aria-controls="g-next" aria-selected="false"><img src="img/rango/icono.webp" alt=""><span data-i="nextName"></span></button>
+      <!-- hueco 1 -->
+      <div class="gtab hueco" role="presentation"><b aria-hidden="true">?</b><span data-pronto></span></div>
+      <!-- hueco 2 -->
+      <div class="gtab hueco" role="presentation"><b aria-hidden="true">?</b><span data-pronto></span></div>
     </div>
     <div class="card game" id="g-blackout" role="tabpanel" aria-labelledby="tab-blackout">
       <div class="gtop">
@@ -519,7 +528,7 @@ function setLang(l){
     const img = b.querySelector("img"), cap = t.caps[b.dataset.k];
     img.src = "img/blackout/" + l + "_" + b.dataset.n + ".webp"; img.alt = cap; b.querySelector("span").textContent = cap;
   });
-  track.querySelectorAll(".vacia span").forEach(e => { e.textContent = PRONTO[l]; });
+  document.querySelectorAll(".vacia span, [data-pronto]").forEach(e => { e.textContent = PRONTO[l]; });
   track.querySelectorAll(".shot.ph:not(.vacia)").forEach(b => {
     const cap = t.nextCaps[b.dataset.k];
     b.querySelector("img").alt = cap; b.querySelector("span").textContent = cap;
@@ -722,8 +731,8 @@ $("copy").addEventListener("click", () => {
 });
 
 // Pestañas de juegos: Blackout / Rango Abisal
-document.querySelectorAll(".gtab").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".gtab").forEach(x => {
+document.querySelectorAll("button.gtab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("button.gtab").forEach(x => {
     const on = x === b; x.setAttribute("aria-selected", on);
     $(x.getAttribute("aria-controls")).hidden = !on;
   });
