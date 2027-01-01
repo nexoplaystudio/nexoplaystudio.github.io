@@ -123,7 +123,7 @@
       <hr>
       <a href="#inicio" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span data-i="home"></span></a>
       <a href="#legal" data-v="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span data-i="legal"></span></a>
-      <a data-legal="website-privacy" href="website-privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i="privacy"></span></a>
+      <a data-legal="website-privacy" href="website-privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-nombre>Website privacy</span></a>
       <a data-legal="terms" href="terms.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-3 7h6zM19 7l-3 7h6z"/></svg><span data-nombre>Terms</span></a>
       <a href="#delete-data" data-v="delete-data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span data-i="delete"></span></a>
     </div>
@@ -167,6 +167,10 @@
     .play{display:inline-flex;padding:11px 22px;border-radius:999px;background:var(--amber);color:#0b0f17;font-size:14px;font-weight:700;text-decoration:none}
     .guidebtn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.07);color:var(--cyan);font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
     .guidebtn:hover{background:rgba(56,189,248,.14)}
+    /* Pie de cada juego: su política */
+    .gpol{display:flex;flex-wrap:wrap;gap:0 20px;margin:20px 0 -8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+    .gpol a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft)}
+    .gpol a:hover{color:var(--amber)}
     /* Pestañas de juegos */
     .gtabs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
     .gtabs::-webkit-scrollbar{display:none}
@@ -207,6 +211,8 @@
         <!-- Guía de medallas y secretos de Blackout -->
         <a class="guidebtn" href="blackout.html" data-i="guide"></a>
       </div>
+      <!-- Política de este juego: se ve solo con su pestaña elegida -->
+      <p class="gpol"><a data-juego="privacy" href="privacy.html">Blackout privacy policy</a><a data-juego="delete-data" href="delete-data.html">Delete your Blackout data</a></p>
     </div>
     <!-- Rango Abisal: en desarrollo. Su página es rango-abisal.html -->
     <div class="card game next" id="g-next" role="tabpanel" aria-labelledby="tab-next" hidden>
@@ -220,6 +226,7 @@
       <p class="hook" data-i="nextHook"></p>
       <p class="desc" data-i="nextDesc"></p>
       <div class="cta"><span class="soon" data-i="nextSoon"></span><a class="guidebtn" href="rango-abisal.html" data-i="nextPage"></a></div>
+      <p class="gpol"><a data-juego="rango-abisal-privacidad" href="rango-abisal-privacidad.html">Abyssal Rank privacy policy</a></p>
     </div>
   </section>
 
@@ -299,14 +306,14 @@
       <a class="card lk" data-legal="website-privacy" href="website-privacy.html">
         <div class="row">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <div><h3 data-i="privacy"></h3><p data-i="privacyTxt"></p></div>
+          <div><h3 data-nombre>Website privacy</h3><p data-i="privacyTxt"></p></div>
         </div>
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
-      <a class="card lk" href="#delete-data">
+      <a class="card lk" data-legal="terms" href="terms.html">
         <div class="row">
-          <span class="ic am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg></span>
-          <div><h3 data-i="delete"></h3><p data-i="deleteTxt"></p></div>
+          <span class="ic am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-3 7h6zM19 7l-3 7h6z"/></svg></span>
+          <div><h3 data-nombre>Terms</h3><p data-i="termsTxt"></p></div>
         </div>
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
@@ -419,7 +426,7 @@ const T = {
     soon:"Coming soon to Google Play",getPlay:"Get it on Google Play",testersLink:"Thanks to our testers",screens:"Screenshots",
     caps:["Main menu","Gameplay","Levels","Christmas event","Rankings","Profile","Rewards"],
     supportTitle:"Support and privacy",supportSub:"Your data, your privacy and how to reach us.",
-    privacy:"Privacy policy",privacyTxt:"What data this website and each game use.",delete:"Delete your data",deleteTxt:"How to ask us to remove your data.",
+    privacyTxt:"What data this website uses.",delete:"Delete your data",termsTxt:"Rules for using this website.",
     contact:"Contact",copy:"Copy email",copied:"Copied!",send:"Send email",close:"Close",discord:"Join our Discord",prev:"Previous",next:"Next",sound:"Sound",
     rights:"© 2026 · All rights reserved",legal:"Legal notice",follow:"Follow us",guide:"📖 Guide and events",home:"Home",on:"On",off:"Off",menu:"Menu",nextName:"Abyssal Rank",nextGenre:"Dungeon RPG · Android",nextHook:"Climb the Tower and break its rules with System Glitches.",nextDesc:"Four classes, rooms that change every run and a two-phase boss every five floors. When you fall, you keep your level and gear.",nextSoon:"In development",nextPage:"See the game page",
     nextCaps:["Main menu", "Combat", "Lord of the Threshold", "Choose your class", "Tower map", "The Fortress", "Garden of Thorns"]},
@@ -429,7 +436,7 @@ const T = {
     soon:"Próximamente en Google Play",getPlay:"Disponible en Google Play",testersLink:"Gracias a los testers",screens:"Capturas",
     caps:["Menú principal","Partida","Niveles","Evento de Navidad","Rankings","Perfil","Recompensas"],
     supportTitle:"Soporte y privacidad",supportSub:"Tus datos, tu privacidad y cómo contactarnos.",
-    privacy:"Política de privacidad",privacyTxt:"Qué datos usan esta web y cada juego.",delete:"Borrar tus datos",deleteTxt:"Cómo pedirnos que eliminemos tus datos.",
+    privacyTxt:"Qué datos usa esta web.",delete:"Borrar tus datos",termsTxt:"Las reglas para usar esta web.",
     contact:"Contacto",copy:"Copiar correo",copied:"¡Copiado!",send:"Enviar correo",close:"Cerrar",discord:"Únete a nuestro Discord",prev:"Anterior",next:"Siguiente",sound:"Sonido",
     rights:"© 2026 · Todos los derechos reservados",legal:"Aviso legal",home:"Inicio",follow:"Síguenos",guide:"📖 Guía y eventos",on:"Sí",off:"No",menu:"Menú",nextName:"Rango Abisal",nextGenre:"RPG de mazmorras · Android",nextHook:"Sube la Torre y rompe sus reglas con los Fallos del Sistema.",nextDesc:"Cuatro clases, salas que cambian en cada partida y un jefe con dos fases cada cinco pisos. Al caer conservas tu nivel y tu equipo.",nextSoon:"En desarrollo",nextPage:"Ver la página del juego",
     nextCaps:["Menú principal", "Combate", "Señor del Umbral", "Elige tu clase", "Mapa de la Torre", "La Fortaleza", "Jardín de Espinas"]},
@@ -439,7 +446,7 @@ const T = {
     soon:"Em breve no Google Play",getPlay:"Disponível no Google Play",testersLink:"Obrigado aos testers",screens:"Capturas de tela",
     caps:["Menu principal","Partida","Níveis","Evento de Natal","Rankings","Perfil","Recompensas"],
     supportTitle:"Suporte e privacidade",supportSub:"Seus dados, sua privacidade e como falar conosco.",
-    privacy:"Política de privacidade",privacyTxt:"Quais dados este site e cada jogo usam.",delete:"Excluir seus dados",deleteTxt:"Como pedir a exclusão dos seus dados.",
+    privacyTxt:"Quais dados este site usa.",delete:"Excluir seus dados",termsTxt:"As regras para usar este site.",
     contact:"Contato",copy:"Copiar e-mail",copied:"Copiado!",send:"Enviar e-mail",close:"Fechar",discord:"Entre no nosso Discord",prev:"Anterior",next:"Próxima",sound:"Som",
     rights:"© 2026 · Todos os direitos reservados",legal:"Aviso legal",home:"Início",follow:"Siga-nos",guide:"📖 Guia e eventos",on:"Sim",off:"Não",menu:"Menu",nextName:"Rank Abissal",nextGenre:"RPG de masmorras · Android",nextHook:"Suba a Torre e quebre suas regras com as Falhas do Sistema.",nextDesc:"Quatro classes, salas que mudam a cada partida e um chefe com duas fases a cada cinco andares. Ao cair, você mantém seu nível e equipamento.",nextSoon:"Em desenvolvimento",nextPage:"Ver a página do jogo",
     nextCaps:["Menu principal", "Combate", "Senhor do Limiar", "Escolha sua classe", "Mapa da Torre", "A Fortaleza", "Jardim de Espinhos"]},
@@ -449,7 +456,7 @@ const T = {
     soon:"Bientôt sur Google Play",getPlay:"Disponible sur Google Play",testersLink:"Merci à nos testeurs",screens:"Captures d'écran",
     caps:["Menu principal","Partie","Niveaux","Événement de Noël","Classements","Profil","Récompenses"],
     supportTitle:"Assistance et confidentialité",supportSub:"Vos données, votre vie privée et comment nous joindre.",
-    privacy:"Politique de confidentialité",privacyTxt:"Quelles données utilisent ce site et chaque jeu.",delete:"Supprimer vos données",deleteTxt:"Comment nous demander de supprimer vos données.",
+    privacyTxt:"Quelles données utilise ce site.",delete:"Supprimer vos données",termsTxt:"Les règles d’utilisation de ce site.",
     contact:"Contact",copy:"Copier l'e-mail",copied:"Copié !",send:"Envoyer un e-mail",close:"Fermer",discord:"Rejoignez notre Discord",prev:"Précédente",next:"Suivante",sound:"Son",
     rights:"© 2026 · Tous droits réservés",legal:"Mentions légales",follow:"Suivez-nous",guide:"📖 Guide et événements",home:"Accueil",on:"Oui",off:"Non",menu:"Menu",nextName:"Rang Abyssal",nextGenre:"RPG de donjons · Android",nextHook:"Gravissez la Tour et brisez ses règles avec les Failles du Système.",nextDesc:"Quatre classes, des salles qui changent à chaque partie et un boss en deux phases tous les cinq étages. En tombant, vous gardez niveau et équipement.",nextSoon:"En développement",nextPage:"Voir la page du jeu",
     nextCaps:["Menu principal", "Combat", "Seigneur du Seuil", "Choix de la classe", "Carte de la Tour", "La Forteresse", "Jardin d'Épines"]},
@@ -459,7 +466,7 @@ const T = {
     soon:"Google Play で近日公開",getPlay:"Google Play で手に入れよう",testersLink:"テスターの皆さんに感謝",screens:"スクリーンショット",
     caps:["メインメニュー","プレイ画面","レベル","クリスマスイベント","ランキング","プロフィール","報酬"],
     supportTitle:"サポートとプライバシー",supportSub:"データ、プライバシー、お問い合わせについて。",
-    privacy:"プライバシーポリシー",privacyTxt:"本サイトと各ゲームが使用するデータ。",delete:"データの削除",deleteTxt:"データ削除のご依頼方法。",
+    privacyTxt:"本サイトが使用するデータ。",delete:"データの削除",termsTxt:"本サイトの利用ルール。",
     contact:"お問い合わせ",copy:"メールをコピー",copied:"コピーしました",send:"メールを送る",close:"閉じる",discord:"Discordに参加",prev:"前へ",next:"次へ",sound:"サウンド",
     rights:"© 2026 · All rights reserved",legal:"法的表示",follow:"フォローする",guide:"📖 ガイドとイベント",home:"ホーム",on:"オン",off:"オフ",menu:"メニュー",nextName:"深淵ランク",nextGenre:"ダンジョンRPG · Android",nextHook:"塔を登り、「システムのバグ」でその掟を破れ。",nextDesc:"4つのクラス、毎回変わる部屋、5階ごとに待つ2段階のボス。倒れてもレベルと装備はそのまま。",nextSoon:"開発中",nextPage:"ゲームページを見る",
     nextCaps:["メインメニュー", "戦闘", "境界の主", "クラス選択", "塔の地図", "要塞", "茨の庭園"]}
