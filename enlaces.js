@@ -9,12 +9,13 @@ const T = {
   fr: {"website-privacy": "Confidentialité du site", terms: "Conditions", cookies: "Cookies"},
   ja: {"website-privacy": "サイトのプライバシー", terms: "利用規約", cookies: "Cookie"}
 };
+// Textos cortos a propósito: los enlaces de un juego deben caber en una sola línea en el móvil, en los 5 idiomas.
 const J = {
-  en: {privacy: "Blackout privacy policy", "delete-data": "Delete your Blackout data", "rango-abisal-privacidad": "Abyssal Rank privacy policy"},
-  es: {privacy: "Política de privacidad de Apagón", "delete-data": "Borrar tus datos de Apagón", "rango-abisal-privacidad": "Política de privacidad de Rango Abisal"},
-  pt: {privacy: "Política de privacidade do Apagão", "delete-data": "Excluir seus dados do Apagão", "rango-abisal-privacidad": "Política de privacidade do Rank Abissal"},
-  fr: {privacy: "Politique de confidentialité de Coupure", "delete-data": "Supprimer vos données de Coupure", "rango-abisal-privacidad": "Politique de confidentialité de Rang Abyssal"},
-  ja: {privacy: "「停電」プライバシーポリシー", "delete-data": "「停電」データの削除", "rango-abisal-privacidad": "「深淵ランク」プライバシーポリシー"}
+  en: {privacy: "Blackout privacy", "delete-data": "Delete your data", "rango-abisal-privacidad": "Abyssal Rank privacy"},
+  es: {privacy: "Privacidad de Apagón", "delete-data": "Borrar tus datos", "rango-abisal-privacidad": "Privacidad de Rango Abisal"},
+  pt: {privacy: "Privacidade do Apagão", "delete-data": "Excluir seus dados", "rango-abisal-privacidad": "Privacidade do Rank Abissal"},
+  fr: {privacy: "Confidentialité Coupure", "delete-data": "Effacer vos données", "rango-abisal-privacidad": "Confidentialité Rang Abyssal"},
+  ja: {privacy: "「停電」プライバシー", "delete-data": "データの削除", "rango-abisal-privacidad": "「深淵ランク」プライバシー"}
 };
 const SALTO = {en: "Skip to content", es: "Saltar al contenido", pt: "Pular para o conteúdo", fr: "Aller au contenu", ja: "本文へスキップ"};
 const pinta = () => {
